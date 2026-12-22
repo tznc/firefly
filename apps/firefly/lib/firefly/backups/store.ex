@@ -77,6 +77,18 @@ defmodule Firefly.Backups.Store do
     }
   end
 
+  # A rename can't cross filesystems, so then the file is copied next to its
+  # target first: a half-written archive never has a backup's name.
+  # sobelow_skip ["Traversal.FileModule"]
+  defp move(path, target) do
+    with {:error, :exdev} <- File.rename(path, target) do
+      part = target <> ".part"
+      result = with :ok <- File.cp(path, part), do: File.rename(part, target)
+      File.rm(if(result == :ok, do: path, else: part))
+      result
+    end
+  end
+
   @doc "Stores the file at `path` as `name` (moving it, when local)."
   # Sobelow: removes the archive the caller built.
   # sobelow_skip ["Traversal.FileModule"]
@@ -84,7 +96,7 @@ defmodule Firefly.Backups.Store do
     case storage() do
       :local ->
         ensure_dir()
-        File.rename(path, Path.join(dir(), name))
+        move(path, Path.join(dir(), name))
 
       :s3 ->
         {url, headers} =

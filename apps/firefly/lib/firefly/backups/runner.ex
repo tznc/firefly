@@ -61,7 +61,10 @@ defmodule Firefly.Backups.Runner do
 
       result =
         try do
-          fun.(log)
+          with {:error, message} = error <- fun.(log) do
+            Logger.error("#{operation} failed: #{message}")
+            error
+          end
         rescue
           error ->
             Logger.error(
