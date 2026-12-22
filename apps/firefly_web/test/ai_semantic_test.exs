@@ -156,7 +156,8 @@ defmodule FireflyWeb.AISemanticTest do
 
     test "is rate limited per member", ctx do
       limits = Application.get_env(:firefly, Firefly.RateLimit)
-      Application.put_env(:firefly, Firefly.RateLimit, limits: [mcp: {1, 60_000}])
+      # Day-long window, so the test can't straddle a window boundary.
+      Application.put_env(:firefly, Firefly.RateLimit, limits: [mcp: {1, :timer.hours(24)}])
       on_exit(fn -> Application.put_env(:firefly, Firefly.RateLimit, limits) end)
 
       token = api_token(user_fixture())
