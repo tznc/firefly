@@ -72,7 +72,9 @@ defmodule Firefly.Rendering.Markdown do
               # always prefixed so they can't clash with the page's.
               add_tags: ["section"],
               add_tag_attributes: %{"a" => ["id"], "li" => ["id"]},
-              id_prefix: "user-content-"
+              id_prefix: "user-content-",
+              # `safe_styles/1` filters styles, more strictly than MDEx.
+              filter_style_properties: nil
             )
 
   @options [
