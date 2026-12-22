@@ -149,6 +149,27 @@ defmodule Firefly.SiteSettingsCatalogTest do
       assert errors == %{"title" => "is invalid", "reserved_usernames" => "is invalid"}
     end
 
+    # Found by Firefly.SiteSettingsPropertyTest: some text that isn't valid
+    # UTF-8 raised in String.length/1, and Postgres can't store any of it.
+    test "values that aren't valid UTF-8 are refused", %{admin: admin} do
+      invalid = <<194, 169, 150>>
+
+      assert SiteSettings.update(
+               %{
+                 "title" => invalid,
+                 "saml_idp_metadata_url" => invalid,
+                 "reserved_usernames" => ["ok", invalid]
+               },
+               admin
+             ) ==
+               {:error,
+                %{
+                  "title" => "is invalid",
+                  "saml_idp_metadata_url" => "is invalid",
+                  "reserved_usernames" => "is invalid"
+                }}
+    end
+
     # Found by Firefly.SiteSettingsPropertyTest: a list item holding a
     # comma was kept whole, then stored joined with commas and read back
     # as two items.
