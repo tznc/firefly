@@ -59,14 +59,7 @@ defmodule Firefly.Release do
 
     {:ok, result, _} =
       Ecto.Migrator.with_repo(Firefly.Repo, fn repo ->
-        repo.transaction(fn ->
-          with {:ok, user} <- insert_admin(repo, username, email, password),
-               {:ok, _} <- Groups.add_role(user, Groups.staff_group("admin")) do
-            user
-          else
-            {:error, changeset} -> repo.rollback(changeset)
-          end
-        end)
+        repo.transaction(fn -> insert_admin(repo, username, email, password) end)
       end)
 
     case result do
@@ -77,13 +70,20 @@ defmodule Firefly.Release do
 
   # Trusted like `Accounts.create_user/1`'s accounts, but with a password.
   defp insert_admin(repo, username, email, password) do
-    %User{confirmed_at: DateTime.utc_now(:second), trust_level: 1}
-    |> User.registration_changeset(%{
-      "username" => username,
-      "email" => email,
-      "password" => password
-    })
-    |> repo.insert()
+    attrs = %{"username" => username, "email" => email, "password" => password}
+
+    changeset =
+      User.registration_changeset(
+        %User{confirmed_at: DateTime.utc_now(:second), trust_level: 1},
+        attrs
+      )
+
+    with {:ok, user} <- repo.insert(changeset),
+         {:ok, _} <- Groups.add_role(user, Groups.staff_group("admin")) do
+      user
+    else
+      {:error, changeset} -> repo.rollback(changeset)
+    end
   end
 
   defp errors(changeset) do
