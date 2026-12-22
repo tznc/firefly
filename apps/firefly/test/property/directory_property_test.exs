@@ -34,7 +34,9 @@ defmodule Firefly.DirectoryPropertyTest do
 
       if is_binary(params["name"]) and String.trim(params["name"]) != "" and
            String.valid?(params["name"]) do
-        needle = params["name"] |> String.trim() |> String.downcase()
+        # NUL characters are dropped from the search.
+        needle =
+          params["name"] |> String.replace(<<0>>, "") |> String.trim() |> String.downcase()
 
         for %{user: user} <- page.entries do
           assert String.contains?(String.downcase(user.username), needle) or
