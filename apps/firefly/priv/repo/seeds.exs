@@ -9,41 +9,45 @@
 #
 # We recommend using the bang functions (`insert!`, `update!`
 # and so on) as they will fail if something goes wrong.
-alias Firefly.{Discussion, Groups}
+alias Firefly.{Accounts, Discussion, Groups, Repo}
+
+# For development only: the password is too weak for the registration form.
+create_user = fn username ->
+  {:ok, user} =
+    Accounts.create_user(%{
+      username: username,
+      name: username,
+      email: "#{username}@example.com"
+    })
+
+  user
+  |> Ecto.Changeset.change(password_hash: Bcrypt.hash_pwd_salt("password"))
+  |> Repo.update()
+end
 
 IO.puts("~~~~~ INITIALIZING FIREFLY SEEDS ~~~~~")
 IO.puts("-- CREATING ROLES --")
 
-{:ok, admin_role} =
-  Groups.create_role("admin")
+admin_role = Groups.staff_group("admin")
 
 IO.puts("-- CREATING USERS --")
 
 IO.puts("---- Admin von Hornclaw ----")
 
 {:ok, admin} =
-  Discussion.login_or_register_from_identity(%{
-    username: "admin",
-    password: "password"
-  })
+  create_user.("admin")
 
 {:ok, _} = Groups.add_role(admin, admin_role)
 
 IO.puts("---- Bob Vladbob ----")
 
 {:ok, bob} =
-  Discussion.login_or_register_from_identity(%{
-    username: "bob",
-    password: "password"
-  })
+  create_user.("bob")
 
 IO.puts("---- Alice McStinkerton ----")
 
 {:ok, alice} =
-  Discussion.login_or_register_from_identity(%{
-    username: "alice",
-    password: "password"
-  })
+  create_user.("alice")
 
 IO.puts("-- CREATING CATEGORIES --")
 IO.puts("---- Elixir ----")
