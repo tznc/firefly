@@ -66,6 +66,8 @@ defmodule Firefly.Backups.Archive do
   end
 
   @doc "A backup's `meta.json`."
+  # Sobelow: backups come from the server's own backup storage; none are uploaded.
+  # sobelow_skip ["DOS.Tar"]
   def meta(path) do
     case :erl_tar.extract(to_charlist(path), [:compressed, :memory, {:files, [~c"meta.json"]}]) do
       {:ok, [{_name, json}]} -> Jason.decode(json)
@@ -97,6 +99,8 @@ defmodule Firefly.Backups.Archive do
   defp check_format(%{"format" => @format}), do: :ok
   defp check_format(_meta), do: {:error, "this backup's format isn't supported"}
 
+  # Sobelow: as for meta/1; a backup's size has no sensible limit.
+  # sobelow_skip ["DOS.Tar"]
   defp untar(path, dir) do
     case :erl_tar.extract(to_charlist(path), [:compressed, {:cwd, to_charlist(dir)}]) do
       :ok -> :ok

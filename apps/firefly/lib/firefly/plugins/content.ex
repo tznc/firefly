@@ -133,6 +133,8 @@ defmodule Firefly.Plugins.Content do
   end
 
   # `[name attr="value" attr=value]content[/name]`, the closing tag optional.
+  # Sobelow: a fixed pattern around the installed plugins' escaped names.
+  # sobelow_skip ["DOS.Regex"]
   defp pattern(names) do
     names = Enum.map_join(names, "|", &Regex.escape/1)
 
