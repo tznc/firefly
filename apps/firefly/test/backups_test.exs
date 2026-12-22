@@ -3,6 +3,7 @@ defmodule Firefly.BackupsTest do
   # test makes (and drops) a scratch database: never the test database.
   use Firefly.DataCase, async: false
 
+  import ExUnit.CaptureLog
   import Firefly.Fixtures
 
   alias Firefly.{Backups, Repo, SiteSettings}
@@ -129,6 +130,32 @@ defmodule Firefly.BackupsTest do
     assert {:ok, dir, _meta} = Archive.extract(path)
     assert File.read!(Path.join(dir, "uploads/original/backup-test.txt")) == "hello"
     File.rm_rf!(dir)
+  end
+
+  # The staging area and the backup directory are often different volumes.
+  @tag skip: not File.dir?("/dev/shm") && "needs a second filesystem"
+  test "a backup is stored on another filesystem than the staging area" do
+    name = "cross-device-2026-01-01-000000.tar.gz"
+    staging = Path.join("/dev/shm", "firefly-test-#{System.unique_integer([:positive])}")
+    on_exit(fn -> File.rm(staging) end)
+    File.write!(staging, "archive")
+
+    assert :ok = Store.put(staging, name)
+    assert File.read!(Path.join(Store.dir(), name)) == "archive"
+    assert File.ls!(Store.dir()) == [name]
+    refute File.exists?(staging)
+  end
+
+  test "a failed backup is logged as an error" do
+    Backups.subscribe()
+
+    log =
+      capture_log(fn ->
+        assert :ok = Backups.create(nil, database: "no_such_database", uploads: false)
+        assert {:error, _reason} = wait_for(:backup)
+      end)
+
+    assert log =~ "backup failed: "
   end
 
   test "downloads are signed for the admin who asked, and logged" do
