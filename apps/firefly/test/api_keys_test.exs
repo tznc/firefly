@@ -116,7 +116,9 @@ defmodule Firefly.ApiKeysTest do
       {:ok, _key, token} = ApiKeys.create(user, %{name: "k", scopes: ["read"], rate_limit: 1})
 
       assert {:ok, _key, _user} = ApiKeys.authenticate(token, @ip)
-      assert {:error, :rate_limited} = ApiKeys.authenticate(token, @ip)
+
+      # Windows are clock minutes: a new one can start once in between.
+      assert {:error, :rate_limited} in for(_ <- 1..2, do: ApiKeys.authenticate(token, @ip))
     end
   end
 

@@ -250,8 +250,9 @@ defmodule FireflyWeb.PasswordlessTest do
     test "are rate limited per address and IP" do
       original = Application.get_env(:firefly, Firefly.RateLimit)
 
+      # Day-long window, so the test can't straddle a window boundary.
       Application.put_env(:firefly, Firefly.RateLimit,
-        limits: Keyword.put(original[:limits], :magic_link, {1, 60_000})
+        limits: Keyword.put(original[:limits], :magic_link, {1, :timer.hours(24)})
       )
 
       on_exit(fn -> Application.put_env(:firefly, Firefly.RateLimit, original) end)

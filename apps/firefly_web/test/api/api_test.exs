@@ -58,7 +58,10 @@ defmodule FireflyWeb.Api.ApiTest do
       authed = put_req_header(conn, "authorization", "Bearer #{token}")
 
       assert authed |> get(~p"/api/v1/me") |> json_response(200)
-      over = get(authed, ~p"/api/v1/me")
+
+      # Windows are clock minutes: a new one can start once in between.
+      responses = for _ <- 1..2, do: get(authed, ~p"/api/v1/me")
+      over = Enum.find(responses, &(&1.status == 429))
       assert json_response(over, 429)
       assert get_resp_header(over, "retry-after") == ["60"]
     end
