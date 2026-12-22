@@ -1,7 +1,7 @@
 defmodule FireflyWeb do
   @moduledoc """
   The entrypoint for defining the web interface: controllers, LiveViews,
-  components, channels and so on.
+  components and so on.
 
       use FireflyWeb, :controller
       use FireflyWeb, :live_view
@@ -60,15 +60,6 @@ defmodule FireflyWeb do
       import Plug.Conn
       import Phoenix.Controller
       import Phoenix.LiveView.Router
-    end
-  end
-
-  def channel do
-    quote do
-      use Phoenix.Channel
-      use Gettext, backend: FireflyWeb.Gettext
-
-      import FireflyWeb.Authorization, only: [can?: 3]
     end
   end
 
