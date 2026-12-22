@@ -223,4 +223,11 @@ defmodule Firefly.WatchedWordsTest do
       refute html =~ "elixir-lang.org"
     end
   end
+
+  test "a regex over the length limit is refused without compiling it" do
+    word = String.duplicate("(", 101)
+    changeset = WatchedWord.changeset(%WatchedWord{}, %{word: word, action: "flag", regex: true})
+
+    assert [word: {"should be at most %{count} character(s)", _}] = changeset.errors
+  end
 end

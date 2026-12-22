@@ -88,8 +88,8 @@ defmodule FireflyImport.Sources.Slack do
   end
 
   # Sobelow: removes the temporary directory this function made; :zip.extract/2 refuses entries
-  # outside it.
-  # sobelow_skip ["Traversal.FileModule"]
+  # outside it. The export is one the operator chose, on the command line.
+  # sobelow_skip ["Traversal.FileModule", "DOS.Zip"]
   defp unzip(path) do
     dir = Path.join(System.tmp_dir!(), "firefly-import-#{System.unique_integer([:positive])}")
 

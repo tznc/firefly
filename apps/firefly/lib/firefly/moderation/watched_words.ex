@@ -125,6 +125,8 @@ defmodule Firefly.Moderation.WatchedWords do
   Compiles watched words into matchers: by action, a list of `{word,
   regex}`. Words whose regex doesn't compile are left out.
   """
+  # Sobelow: staff's words, of at most 100 characters, matched within @limit.
+  # sobelow_skip ["DOS.Regex"]
   def compile(words) do
     words
     |> Enum.flat_map(fn word ->

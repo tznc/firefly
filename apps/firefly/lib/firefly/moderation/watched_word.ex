@@ -61,9 +61,14 @@ defmodule Firefly.Moderation.WatchedWord do
       else: changeset
   end
 
+  # Sobelow: written by staff, and only compiled within the length limit.
+  # sobelow_skip ["DOS.Regex"]
   defp validate_pattern(changeset) do
     validate_change(changeset, :word, fn :word, word ->
       cond do
+        changeset.errors[:word] ->
+          []
+
         not get_field(changeset, :regex) and String.trim(word, "*") == "" ->
           [word: "needs more than wildcards"]
 

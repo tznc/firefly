@@ -151,6 +151,8 @@ defmodule Firefly.Moderation.Screening do
 
   defp current_ip, do: Akismet.client()[:ip]
 
+  # Sobelow: staff's patterns, of at most 200 characters, escaped but for `*`.
+  # sobelow_skip ["DOS.Regex"]
   defp email_match(email) when is_binary(email) do
     email = email |> String.trim() |> String.downcase()
 
