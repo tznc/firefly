@@ -75,16 +75,6 @@ defmodule FireflyWeb.Forums.PostEditingTest do
     assert ["first draft", "moderated"] = Enum.map(Repo.all(PostRevision), & &1.body)
   end
 
-  test "edits are pushed to the store channel too", %{author: author, post: post} do
-    FireflyWeb.Endpoint.subscribe("threads:#{post.thread_id}")
-    {:ok, _} = Discussion.update_post(post, author, %{body: "second draft"})
-
-    assert_receive %Phoenix.Socket.Broadcast{
-      event: "update",
-      payload: %{posts: [%{body: "second draft"}]}
-    }
-  end
-
   test "word diffs keep whitespace and line breaks" do
     assert Diff.words("a\nb c", "a\nb d") == [eq: "a\nb ", del: "c", ins: "d"]
     assert Diff.words("", "new") == [ins: "new"]

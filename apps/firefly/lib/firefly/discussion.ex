@@ -34,14 +34,12 @@ defmodule Firefly.Discussion do
       Search,
       Mentions,
       Quote,
-      Tags,
-      Store.ReplenishRequest,
-      Store.ReplenishResponse
+      Tags
     ]
 
   defdelegate authorize(action, user, params), to: Firefly.Discussion.Policy
   import Ecto.{Query, Changeset}, warn: false
-  alias Firefly.{Accounts, Endpoint, Notifications, Repo, SiteSettings}
+  alias Firefly.{Accounts, Notifications, Repo, SiteSettings}
   alias Firefly.Accounts.{Ignores, User, Visits}
 
   alias Firefly.Discussion.{
@@ -57,7 +55,6 @@ defmodule Firefly.Discussion do
     View
   }
 
-  alias Firefly.Discussion.Store.ReplenishResponse
   alias Firefly.Groups.Role
   alias Firefly.Moderation.{SpamGuard, StaffLog, WatchedWords}
   alias Firefly.Notifications.{Notification, Subscriptions}
@@ -1251,20 +1248,6 @@ defmodule Firefly.Discussion do
       [thread]
       |> decorate_threads(nil)
 
-    {posts, users} =
-      case thread.first_post do
-        nil -> {[], []}
-        post -> {[post], [post.user]}
-      end
-
-    payload = %ReplenishResponse{
-      categories: [thread.category],
-      threads: [thread],
-      users: users,
-      posts: posts
-    }
-
-    :ok = Endpoint.broadcast!("categories:#{thread.category_id}", "update", payload)
     broadcast_thread(:thread_created, thread)
     :ok = Notifications.thread_created(thread)
 
@@ -1809,14 +1792,6 @@ defmodule Firefly.Discussion do
 
     post = Repo.preload(post, [:thread, :user])
 
-    payload = %ReplenishResponse{
-      categories: [],
-      threads: [post.thread],
-      users: [post.user],
-      posts: [post]
-    }
-
-    :ok = Endpoint.broadcast!("threads:#{post.thread_id}", "update", payload)
     broadcast("forums:thread:#{post.thread_id}", {:post_created, post})
     broadcast_thread(:thread_activity, post.thread)
     :ok = Firefly.AI.post_published(post)
@@ -1932,14 +1907,6 @@ defmodule Firefly.Discussion do
     # doesn't ping anyone in their name.
     if editor.id == post.user_id, do: :ok = Notifications.post_edited(post)
 
-    payload = %ReplenishResponse{
-      categories: [],
-      threads: [post.thread],
-      users: [post.user],
-      posts: [post]
-    }
-
-    :ok = Endpoint.broadcast!("threads:#{post.thread_id}", "update", payload)
     broadcast("forums:thread:#{post.thread_id}", {:post_updated, post})
     :ok = Firefly.AI.post_edited(post)
 
