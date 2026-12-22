@@ -233,7 +233,7 @@ defmodule FireflyWeb.OpenTelemetryTest do
 
       peep_bounds =
         for index <- 0..(buckets.number_of_buckets(%{}) - 1),
-            do: index |> buckets.upper_bound(%{}) |> String.to_float()
+            do: buckets.upper_bound(index, %{})
 
       assert point.explicit_bounds == peep_bounds
       assert length(point.bucket_counts) == length(peep_bounds) + 1
