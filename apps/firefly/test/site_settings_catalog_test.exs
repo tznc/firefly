@@ -140,6 +140,16 @@ defmodule Firefly.SiteSettingsCatalogTest do
       assert SiteSettings.get("reserved_usernames") == ["b", "c"]
     end
 
+    # Found by Firefly.SiteSettingsPropertyTest (in CI): it was only stripped
+    # on saving, so the cast value wasn't the one stored.
+    test "casting strips null characters" do
+      text = SiteSettings.definition("ai_prompt_summarize_topic")
+      assert SiteSettings.cast(text, <<0>>) == {:ok, ""}
+
+      list = SiteSettings.definition("reserved_usernames")
+      assert SiteSettings.cast(list, ["b", <<"c", 0>>]) == {:ok, ["b", "c"]}
+    end
+
     # Found by Firefly.SiteSettingsPropertyTest: values that aren't text or
     # lists of text (an object, a nested list) raised in to_string/1.
     test "an import with values of the wrong shape is refused", %{admin: admin} do

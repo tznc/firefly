@@ -1866,8 +1866,6 @@ defmodule Firefly.SiteSettings do
   and new values.
   """
   def update(params, admin) do
-    # Saved as raw structs below: Postgres can't store a NUL character.
-    params = Firefly.Text.strip_nul(params)
     current = all()
 
     {changes, errors} =
@@ -1963,6 +1961,8 @@ defmodule Firefly.SiteSettings do
 
   @doc "Casts a form value for the setting's type: `{:ok, value}` or `{:error, message}`."
   def cast(definition, value) do
+    # Saved as raw structs: Postgres can't store a NUL character.
+    value = Firefly.Text.strip_nul(value)
     if valid_text?(value), do: cast_value(definition, value), else: {:error, "is invalid"}
   end
 
