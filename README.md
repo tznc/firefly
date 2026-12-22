@@ -157,6 +157,13 @@ newer with pgvector works (a managed one too); the `supabase/postgres` image
 above is the recommended one to run yourself. The other settings (GitHub
 login, email, S3 uploads) are read from the environment in `config/runtime.exs`.
 
+Create the first admin once the migrations have run; it prints a generated
+password to log in with:
+
+```bash
+bin/firefly eval 'Firefly.Release.create_admin("ada", "ada@example.com")'
+```
+
 The image's `HEALTHCHECK` runs `/app/bin/healthcheck`, which asks the server
 for `GET /health` over bash's `/dev/tcp`: the image has no curl, and
 `bin/firefly rpc` would start a second VM on every check. Give it a path to
