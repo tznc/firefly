@@ -396,7 +396,6 @@ Where it is set:
 | --- | --- |
 | HTTP request | `FireflyWeb.Plugs.Tenant` in `FireflyWeb.Endpoint` (3.1) calls `put/1` |
 | LiveView | `on_mount FireflyWeb.TenantHook`, first in every `live_session`: resolves the tenant from `socket.host_uri`, checks it matches the session's tenant binding (3.3), calls `put/1`. A LiveView process keeps it for its life; when the tenant is suspended its tree stops and the hook's subscription to `"t:<id>:tenant"` disconnects the socket |
-| Channels | `FireflyWeb.UserSocket.connect/3` resolves the tenant; `join/3` calls `put/1` |
 | Oban jobs | `Firefly.Jobs.Worker.perform/1`, from the instance that runs the job (1.2) |
 | Tenant tree processes | Their `init/1` (2.2) |
 | `Task` children | `Firefly.Tenancy.async/1` and friends; `$callers` kept for the sandbox |

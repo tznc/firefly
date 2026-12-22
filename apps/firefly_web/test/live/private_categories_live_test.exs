@@ -1,16 +1,13 @@
 defmodule FireflyWeb.PrivateCategoriesLiveTest do
-  @moduledoc "Restricted categories on the web, the API, channels and email."
+  @moduledoc "Restricted categories on the web, the API and email."
   use FireflyWeb.ConnCase
 
-  import Phoenix.ChannelTest, only: [socket: 3, subscribe_and_join: 3]
   require Phoenix.LiveViewTest
 
   alias Firefly.{Discussion, Groups, Repo}
   alias Firefly.Notifications.ReplyAddress
   alias Firefly.Discussion.Post
   alias Firefly.Moderation.StaffAction
-
-  @endpoint FireflyWeb.Endpoint
 
   setup do
     admin = admin_fixture(%{username: "boss"})
@@ -185,35 +182,6 @@ defmodule FireflyWeb.PrivateCategoriesLiveTest do
     |> response(200)
 
     refute Repo.get_by(Post, body: "sneaky reply")
-  end
-
-  test "the anonymous JSON channels serve only public records", ctx do
-    socket = socket(FireflyWeb.UserSocket, nil, %{})
-
-    assert {:error, %{reason: "not found"}} =
-             subscribe_and_join(
-               socket,
-               FireflyWeb.ThreadsChannel,
-               "threads:#{ctx.thread.id}"
-             )
-
-    assert {:error, _} =
-             subscribe_and_join(
-               socket,
-               FireflyWeb.CategoriesChannel,
-               "categories:#{ctx.secret.id}"
-             )
-
-    assert {:ok, _, store} =
-             subscribe_and_join(socket, FireflyWeb.StoreChannel, "store:fetch")
-
-    ref =
-      Phoenix.ChannelTest.push(store, "fetch", %{
-        "categories" => [ctx.secret.id],
-        "threads" => [ctx.thread.id]
-      })
-
-    Phoenix.ChannelTest.assert_reply(ref, :ok, %{categories: [], threads: []})
   end
 
   describe "admin" do

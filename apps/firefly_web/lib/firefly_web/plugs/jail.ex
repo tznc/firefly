@@ -5,8 +5,8 @@ defmodule FireflyWeb.Plugs.Jail do
 
   It sits in the endpoint right after `FireflyWeb.ClientIP`, so it judges
   the real client behind trusted proxies. The health and metrics endpoints
-  are answered before it (monitoring keeps working), and sockets
-  (`/live`, `/socket`) are dispatched before any plug: a banned client
+  are answered before it (monitoring keeps working), and the LiveView
+  socket (`/live`) is dispatched before any plug: a banned client
   can't load a page to get the session and CSRF token a LiveView socket
   needs, and a member already connected keeps their page until they
   navigate.

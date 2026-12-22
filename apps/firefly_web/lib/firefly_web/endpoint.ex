@@ -25,12 +25,6 @@ defmodule FireflyWeb.Endpoint do
     longpoll: [connect_info: [:user_agent, :peer_data, :x_headers, session: @session_options]]
   )
 
-  # Origins are checked against the endpoint's host (see :check_origin).
-  socket("/socket", FireflyWeb.UserSocket,
-    websocket: [timeout: 45_000],
-    longpoll: false
-  )
-
   # Liveness and readiness probes (/health, /ready) and metrics, before
   # anything that would log, track or touch the session.
   plug(FireflyWeb.Plugs.Health)

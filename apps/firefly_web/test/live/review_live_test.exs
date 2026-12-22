@@ -1,10 +1,7 @@
 defmodule FireflyWeb.ReviewLiveTest do
   use FireflyWeb.ConnCase
 
-  import Phoenix.ChannelTest, only: [socket: 3, subscribe_and_join: 3]
   require Phoenix.LiveViewTest
-
-  @endpoint FireflyWeb.Endpoint
 
   alias Firefly.{Accounts, Discussion, Repo}
   alias Firefly.Moderation.Flags
@@ -161,12 +158,6 @@ defmodule FireflyWeb.ReviewLiveTest do
         |> visit(thread_path <> "/posts/new?quote=#{reply.id}")
         |> refute_has("textarea", text: "queued reply")
       end
-
-      socket = socket(FireflyWeb.UserSocket, nil, %{})
-      {:ok, _, store} = subscribe_and_join(socket, FireflyWeb.StoreChannel, "store:fetch")
-
-      ref = Phoenix.ChannelTest.push(store, "fetch", %{"posts" => [reply.id]})
-      Phoenix.ChannelTest.assert_reply(ref, :ok, %{posts: [%{body: "", queued: true}]})
     end
 
     test "a queued thread's title stays off the category's thread index", ctx do
