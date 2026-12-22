@@ -140,6 +140,16 @@ defmodule Firefly.SiteSettingsCatalogTest do
       assert SiteSettings.get("reserved_usernames") == ["b", "c"]
     end
 
+    # Found by Firefly.SiteSettingsPropertyTest (in CI): it was only stripped
+    # on saving, so the cast value wasn't the one stored.
+    test "casting strips null characters" do
+      text = SiteSettings.definition("ai_prompt_summarize_topic")
+      assert SiteSettings.cast(text, <<0>>) == {:ok, ""}
+
+      list = SiteSettings.definition("reserved_usernames")
+      assert SiteSettings.cast(list, ["b", <<"c", 0>>]) == {:ok, ["b", "c"]}
+    end
+
     # Found by Firefly.SiteSettingsPropertyTest: values that aren't text or
     # lists of text (an object, a nested list) raised in to_string/1.
     test "an import with values of the wrong shape is refused", %{admin: admin} do
@@ -147,6 +157,27 @@ defmodule Firefly.SiteSettingsCatalogTest do
                Transfer.import(%{"title" => %{"a" => 1}, "reserved_usernames" => [[nil]]}, admin)
 
       assert errors == %{"title" => "is invalid", "reserved_usernames" => "is invalid"}
+    end
+
+    # Found by Firefly.SiteSettingsPropertyTest: some text that isn't valid
+    # UTF-8 raised in String.length/1, and Postgres can't store any of it.
+    test "values that aren't valid UTF-8 are refused", %{admin: admin} do
+      invalid = <<194, 169, 150>>
+
+      assert SiteSettings.update(
+               %{
+                 "title" => invalid,
+                 "saml_idp_metadata_url" => invalid,
+                 "reserved_usernames" => ["ok", invalid]
+               },
+               admin
+             ) ==
+               {:error,
+                %{
+                  "title" => "is invalid",
+                  "saml_idp_metadata_url" => "is invalid",
+                  "reserved_usernames" => "is invalid"
+                }}
     end
 
     # Found by Firefly.SiteSettingsPropertyTest: a list item holding a

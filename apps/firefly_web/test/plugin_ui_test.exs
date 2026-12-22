@@ -161,7 +161,8 @@ defmodule FireflyWeb.PluginUITest do
 
     test "writes are rate limited per plugin and member", %{member: member} do
       config = Application.get_env(:firefly, RateLimit)
-      Application.put_env(:firefly, RateLimit, limits: [plugin_storage: {2, 60_000}])
+      # Day-long window, so the test can't straddle a window boundary.
+      Application.put_env(:firefly, RateLimit, limits: [plugin_storage: {2, :timer.hours(24)}])
       on_exit(fn -> Application.put_env(:firefly, RateLimit, config) end)
 
       assert {:ok, nil} = UI.widget_storage("hello", "set", %{"key" => "a", "value" => 1}, member)

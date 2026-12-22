@@ -291,7 +291,8 @@ defmodule Firefly.ChatTest do
       Backups.set_read_only(nil)
 
       config = Application.get_env(:firefly, Firefly.RateLimit)
-      limits = Keyword.put(config[:limits], :chat, {1, 60_000})
+      # Day-long window, so the test can't straddle a window boundary.
+      limits = Keyword.put(config[:limits], :chat, {1, :timer.hours(24)})
       Application.put_env(:firefly, Firefly.RateLimit, Keyword.put(config, :limits, limits))
       on_exit(fn -> Application.put_env(:firefly, Firefly.RateLimit, config) end)
       assert {:ok, _} = Chat.send_message(ctx.general, ctx.bob, %{"body" => "one"})

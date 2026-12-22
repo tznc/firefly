@@ -56,7 +56,8 @@ defmodule FireflyWeb.LDAPTest do
     test "is rate limited like password logins", %{conn: conn} do
       original = Application.get_env(:firefly, Firefly.RateLimit)
       on_exit(fn -> Application.put_env(:firefly, Firefly.RateLimit, original) end)
-      limits = Keyword.put(original[:limits], :login, {1, 60_000})
+      # Day-long window, so the test can't straddle a window boundary.
+      limits = Keyword.put(original[:limits], :login, {1, :timer.hours(24)})
       Application.put_env(:firefly, Firefly.RateLimit, Keyword.put(original, :limits, limits))
 
       ldap_login(conn, "leela", "nope")

@@ -103,8 +103,9 @@ defmodule FireflyWeb.TwoFactorTest do
     test "attempts are rate limited", %{conn: conn} do
       original = Application.get_env(:firefly, Firefly.RateLimit)
 
+      # Day-long window, so the test can't straddle a window boundary.
       Application.put_env(:firefly, Firefly.RateLimit,
-        limits: Keyword.put(original[:limits], :two_factor, {2, 60_000})
+        limits: Keyword.put(original[:limits], :two_factor, {2, :timer.hours(24)})
       )
 
       on_exit(fn -> Application.put_env(:firefly, Firefly.RateLimit, original) end)

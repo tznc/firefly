@@ -1866,8 +1866,6 @@ defmodule Firefly.SiteSettings do
   and new values.
   """
   def update(params, admin) do
-    # Saved as raw structs below: Postgres can't store a NUL character.
-    params = Firefly.Text.strip_nul(params)
     current = all()
 
     {changes, errors} =
@@ -1962,11 +1960,21 @@ defmodule Firefly.SiteSettings do
   defp encode(value), do: to_string(value)
 
   @doc "Casts a form value for the setting's type: `{:ok, value}` or `{:error, message}`."
-  def cast(%{type: :boolean}, value) when value in ["true", "1", true], do: {:ok, true}
-  def cast(%{type: :boolean}, value) when value in ["false", "0", false], do: {:ok, false}
-  def cast(%{type: :boolean}, _value), do: {:error, "must be on or off"}
+  def cast(definition, value) do
+    # Saved as raw structs: Postgres can't store a NUL character.
+    value = Firefly.Text.strip_nul(value)
+    if valid_text?(value), do: cast_value(definition, value), else: {:error, "is invalid"}
+  end
 
-  def cast(%{type: :integer} = definition, value) when is_binary(value) do
+  defp valid_text?(value) when is_binary(value), do: String.valid?(value)
+  defp valid_text?(values) when is_list(values), do: Enum.all?(values, &valid_text?/1)
+  defp valid_text?(_value), do: true
+
+  defp cast_value(%{type: :boolean}, value) when value in ["true", "1", true], do: {:ok, true}
+  defp cast_value(%{type: :boolean}, value) when value in ["false", "0", false], do: {:ok, false}
+  defp cast_value(%{type: :boolean}, _value), do: {:error, "must be on or off"}
+
+  defp cast_value(%{type: :integer} = definition, value) when is_binary(value) do
     case Integer.parse(String.trim(value)) do
       {n, ""} when n < definition.min -> {:error, "must be at least #{definition.min}"}
       {n, ""} when n > definition.max -> {:error, "must be at most #{definition.max}"}
@@ -1975,7 +1983,7 @@ defmodule Firefly.SiteSettings do
     end
   end
 
-  def cast(%{type: :string}, value) when is_binary(value) do
+  defp cast_value(%{type: :string}, value) when is_binary(value) do
     case String.trim(value) do
       "" -> {:error, "can't be blank"}
       value when byte_size(value) > 100 -> {:error, "must be at most 100 characters"}
@@ -1983,7 +1991,7 @@ defmodule Firefly.SiteSettings do
     end
   end
 
-  def cast(%{type: :text} = definition, value) when is_binary(value) do
+  defp cast_value(%{type: :text} = definition, value) when is_binary(value) do
     value = String.trim(value)
     max = definition[:max_length] || 500
 
@@ -1992,7 +2000,7 @@ defmodule Firefly.SiteSettings do
       else: {:ok, value}
   end
 
-  def cast(%{type: :email}, value) when is_binary(value) do
+  defp cast_value(%{type: :email}, value) when is_binary(value) do
     case String.trim(value) do
       "" ->
         {:ok, ""}
@@ -2004,16 +2012,16 @@ defmodule Firefly.SiteSettings do
     end
   end
 
-  def cast(%{type: :select, options: options}, value) when is_binary(value) do
+  defp cast_value(%{type: :select, options: options}, value) when is_binary(value) do
     if Enum.any?(options, fn {_label, option} -> option == value end),
       do: {:ok, value},
       else: {:error, "is invalid"}
   end
 
-  def cast(%{type: :list} = definition, value) when is_binary(value),
+  defp cast_value(%{type: :list} = definition, value) when is_binary(value),
     do: cast(definition, String.split(value, ~r/[,\n]/))
 
-  def cast(%{type: :list} = definition, values) when is_list(values) do
+  defp cast_value(%{type: :list} = definition, values) when is_list(values) do
     # Items split as typed ones do: stored joined with commas, an item
     # holding one would come back as two.
     if Enum.all?(values, &is_binary/1),
@@ -2021,7 +2029,7 @@ defmodule Firefly.SiteSettings do
       else: {:error, "is invalid"}
   end
 
-  def cast(%{type: :color}, value) when is_binary(value) do
+  defp cast_value(%{type: :color}, value) when is_binary(value) do
     value = value |> String.trim() |> String.downcase()
 
     if value =~ ~r/^#[0-9a-f]{6}$/,
@@ -2030,7 +2038,7 @@ defmodule Firefly.SiteSettings do
   end
 
   # An upload's path (see Firefly.Uploads), or blank for none.
-  def cast(%{type: :upload}, value) when is_binary(value) do
+  defp cast_value(%{type: :upload}, value) when is_binary(value) do
     case String.trim(value) do
       "" ->
         {:ok, ""}
@@ -2045,7 +2053,7 @@ defmodule Firefly.SiteSettings do
     end
   end
 
-  def cast(_definition, _value), do: {:error, "is invalid"}
+  defp cast_value(_definition, _value), do: {:error, "is invalid"}
 
   defp cast_list(definition, values) do
     values =
