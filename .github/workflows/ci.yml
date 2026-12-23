@@ -11,7 +11,7 @@ permissions:
 env:
   MIX_ENV: test
   ELIXIR_VERSION: "1.20.5"
-  OTP_VERSION: "29.1.2"
+  OTP_VERSION: "29.2.1"
   NODE_VERSION: "26.13.0"
   # Image uploads: Vix builds against the libvips installed below.
   VIX_COMPILATION_MODE: PLATFORM_PROVIDED_LIBVIPS
