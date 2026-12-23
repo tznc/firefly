@@ -24,7 +24,7 @@ defmodule FireflyImport.Sources.Discourse do
 
   @behaviour FireflyImport.Source
 
-  alias FireflyImport.{Markdown, SQL}
+  alias FireflyImport.{Markdown, Source, SQL}
 
   # Social logins as Firefly's providers call them.
   @providers %{
@@ -554,7 +554,7 @@ defmodule FireflyImport.Sources.Discourse do
   # Where an upload's file is in the uploads directory.
   defp upload_path(%{uploads_dir: dir}, url) do
     case String.split(url || "", "/original/", parts: 2) do
-      [_, rest] -> Path.join([dir, "original", rest])
+      [_, rest] -> Source.file_path(dir, Path.join("original", rest))
       [_] -> Path.join(dir, Path.basename(url || ""))
     end
   end

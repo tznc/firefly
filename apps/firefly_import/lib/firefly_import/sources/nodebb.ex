@@ -21,7 +21,7 @@ defmodule FireflyImport.Sources.NodeBB do
 
   @behaviour FireflyImport.Source
 
-  alias FireflyImport.Markdown
+  alias FireflyImport.{Markdown, Source}
 
   @page 500
   @upload_link ~r{(?:https?://[^/\s)]+)?(?:/assets)?/uploads/files/[^\s)"']+}
@@ -167,7 +167,7 @@ defmodule FireflyImport.Sources.NodeBB do
         id: path,
         user_id: user_id(post["uid"]),
         filename: Path.basename(path),
-        path: Path.join(state.uploads_dir, path)
+        path: Source.file_path(state.uploads_dir, path)
       }
     end)
   end
@@ -313,7 +313,8 @@ defmodule FireflyImport.Sources.NodeBB do
   defp file(state, url) do
     case String.split(url, "/uploads/", parts: 2) do
       [_, rest] ->
-        %{filename: Path.basename(rest), path: Path.join(state.uploads_dir, URI.decode(rest))}
+        path = Source.file_path(state.uploads_dir, URI.decode(rest))
+        %{filename: Path.basename(rest), path: path}
 
       [_] ->
         nil

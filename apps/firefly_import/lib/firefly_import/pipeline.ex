@@ -25,6 +25,7 @@ defmodule FireflyImport.Pipeline do
 
   alias Firefly.{Import, Repo}
   alias Firefly.Import.Writer
+  alias Firefly.Plugins.HTTP
   alias FireflyImport.Source
 
   @batch_size 500
@@ -554,7 +555,10 @@ defmodule FireflyImport.Pipeline do
   @doc "A file's contents (see `FireflyImport.Source`): `{:ok, data}` or `{:error, message}`."
   def file_data(%{data: data}) when is_binary(data), do: {:ok, data}
 
-  # Sobelow: a file inside the export the operator is importing.
+  def file_data(%{path: nil}), do: {:error, "its path leads outside the export"}
+
+  # Sobelow: a file inside the export the operator is importing (see
+  # `FireflyImport.Source.file_path/3`).
   # sobelow_skip ["Traversal.FileModule"]
   def file_data(%{path: path}) when is_binary(path) do
     case File.read(path) do
@@ -563,16 +567,26 @@ defmodule FireflyImport.Pipeline do
     end
   end
 
+  # The export names the URL, so only public addresses are fetched, resolved
+  # here and pinned (see `Firefly.Plugins.HTTP`).
   def file_data(%{url: url} = file) when is_binary(url) do
-    case Req.get(url,
-           headers: file[:headers] || [],
-           retry: :transient,
-           max_retries: 2,
-           decode_body: false
-         ) do
-      {:ok, %{status: 200, body: body}} -> {:ok, body}
+    uri = URI.parse(url)
+
+    with {:ok, ip} <- HTTP.resolve(uri.host),
+         {:ok, %{status: 200, body: body}} <-
+           Req.get(HTTP.target(uri, ip),
+             headers: file[:headers] || [],
+             connect_options: [hostname: uri.host],
+             redirect: false,
+             retry: :transient,
+             max_retries: 2,
+             decode_body: false
+           ) do
+      {:ok, body}
+    else
       {:ok, %{status: status}} -> {:error, "downloading #{url} failed: HTTP #{status}"}
-      {:error, error} -> {:error, "downloading #{url} failed: #{Exception.message(error)}"}
+      {:error, %{} = error} -> {:error, "downloading #{url} failed: #{Exception.message(error)}"}
+      {:error, message} -> {:error, "downloading #{url} failed: #{message}"}
     end
   end
 
