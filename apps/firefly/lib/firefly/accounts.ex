@@ -297,7 +297,8 @@ defmodule Firefly.Accounts do
 
   @doc """
   Sets a new password from a reset link. Following the emailed link proves the
-  address, so it also confirms the email. Every session of the user ends.
+  address, so it also confirms the email. Every session of the user ends, and
+  their API keys are revoked.
   """
   def reset_user_password(%User{} = user, attrs) do
     changeset =
@@ -312,8 +313,13 @@ defmodule Firefly.Accounts do
 
     with {:ok, user} <- Repo.update(changeset) do
       Firefly.Security.record("password.reset", user)
-      # Whoever knew the old password is signed out.
+      # Whoever knew the old password is signed out, and loses any key they made.
       Firefly.Accounts.UserSessions.revoke_all(user, nil, %{reason: "password reset"})
+
+      user
+      |> Firefly.Accounts.ApiKeys.list()
+      |> Enum.each(&Firefly.Accounts.ApiKeys.revoke(&1, user))
+
       {:ok, user}
     end
   end

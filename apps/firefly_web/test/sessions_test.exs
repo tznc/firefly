@@ -2,7 +2,7 @@ defmodule FireflyWeb.SessionsTest do
   use FireflyWeb.ConnCase, async: true
 
   alias Firefly.{Accounts, Repo, Security, SiteSettings}
-  alias Firefly.Accounts.{UserAdmin, UserSession, UserSessions}
+  alias Firefly.Accounts.{ApiKeys, UserAdmin, UserSession, UserSessions}
 
   @password "right-password"
 
@@ -136,6 +136,19 @@ defmodule FireflyWeb.SessionsTest do
     log_in(build_conn(), user)
     {:ok, _} = Accounts.reset_user_password(user, %{password: "a brand new password"})
     assert UserSessions.list(user) == []
+  end
+
+  test "a password reset revokes the member's API keys, and no one else's" do
+    user = password_user()
+    other = user_fixture()
+    {:ok, _key, token} = ApiKeys.create(user, %{name: "k", scopes: ["read"]})
+    {:ok, _key, others} = ApiKeys.create(other, %{name: "k", scopes: ["read"]})
+
+    {:ok, _} = Accounts.reset_user_password(user, %{password: "a brand new password"})
+
+    assert {:error, :invalid} = ApiKeys.authenticate(token, {127, 0, 0, 1})
+    assert {:ok, _key, _user} = ApiKeys.authenticate(others, {127, 0, 0, 1})
+    assert Enum.any?(Security.for_user(user), &(&1.kind == "api_key.revoke"))
   end
 
   test "staff sign a member out everywhere, staff-logged", %{conn: conn} do
