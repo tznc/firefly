@@ -31,7 +31,6 @@ defmodule Firefly.Notifications.WebPush do
   alias Firefly.Accounts.User
   alias Firefly.Notifications.Notification
   alias Firefly.Notifications.WebPush.{Encryption, Subscription, VAPID}
-  alias Firefly.Plugins.HTTP
 
   @away_minutes 10
   # How long the push service keeps a push for an offline browser.
@@ -169,11 +168,12 @@ defmodule Firefly.Notifications.WebPush do
   end
 
   defp post(uri, headers, body) do
-    with {:ok, ip} <- HTTP.resolve(uri.host) do
+    with {:ok, ip} <- Firefly.Plugins.HTTP.resolve(uri.host) do
       host = if uri.port == 443, do: uri.host, else: "#{uri.host}:#{uri.port}"
       ssl = [server_name_indication: String.to_charlist(uri.host)]
       options = [{:ssl_options, ssl} | @http_options]
-      :hackney.request(:post, HTTP.target(uri, ip), [{"host", host} | headers], body, options)
+      url = Firefly.Plugins.HTTP.target(uri, ip)
+      :hackney.request(:post, url, [{"host", host} | headers], body, options)
     end
   end
 
