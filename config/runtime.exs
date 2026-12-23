@@ -151,6 +151,9 @@ if config_env() != :test do
   config :firefly, Firefly.Accounts.Auth,
     sso_only: System.get_env("FIREFLY_SSO_ONLY") in ~w(true 1)
 
+  config :firefly, Firefly.AI,
+    allow_private: System.get_env("FIREFLY_AI_ALLOW_PRIVATE", "true") in ~w(true 1)
+
   # Browser push notifications (Firefly.Notifications.WebPush): off unless all three
   # are set. `mix firefly.gen.vapid_keys` makes a key pair.
   config :firefly, Firefly.Notifications.WebPush,

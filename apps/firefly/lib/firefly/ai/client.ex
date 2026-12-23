@@ -5,7 +5,8 @@ defmodule Firefly.AI.Client do
 
     * Requests go to public addresses only (resolved here and pinned, the
       same guard as `Firefly.Plugins.HTTP`), unless the provider allows
-      private ones. Redirects aren't followed.
+      private ones and so does the server (`Firefly.AI.private_providers?/0`).
+      Redirects aren't followed.
     * Each request may take the provider's `timeout_seconds`; connecting,
       at most 10 seconds.
     * 429 and 5xx answers, refused connections and dropped connections are
@@ -17,6 +18,7 @@ defmodule Firefly.AI.Client do
   (tests use 0).
   """
 
+  alias Firefly.AI
   alias Firefly.AI.ProviderConfig
   alias Firefly.Plugins.HTTP
 
@@ -84,18 +86,20 @@ defmodule Firefly.AI.Client do
   # The URL to request and the connection options: the host resolved to a
   # public address (and the request sent there, so a second lookup can't
   # swap in an internal one) unless the provider may be private.
-  defp route(%ProviderConfig{allow_private: true}, url), do: {:ok, url, []}
+  defp route(provider, url) do
+    if provider.allow_private and AI.private_providers?(),
+      do: {:ok, url, []},
+      else: public_route(URI.parse(url))
+  end
 
-  defp route(_provider, url) do
-    uri = URI.parse(url)
-
+  defp public_route(uri) do
     case HTTP.resolve(uri.host) do
       {:ok, ip} ->
         {:ok, HTTP.target(uri, ip), [hostname: uri.host]}
 
       {:error, message} ->
-        {:error,
-         message <> " (allow private addresses for a model served on this machine or network)"}
+        hint = " (allow private addresses for a model served on this machine or network)"
+        {:error, if(AI.private_providers?(), do: message <> hint, else: message)}
     end
   end
 

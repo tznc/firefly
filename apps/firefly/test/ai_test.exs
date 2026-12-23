@@ -268,6 +268,20 @@ defmodule Firefly.AITest do
       assert message =~ "private address"
       refute_received {:ai_request, _}
     end
+
+    test "refuses private addresses when the server doesn't allow them, whatever the provider says" do
+      config = Application.get_env(:firefly, AI)
+      Application.put_env(:firefly, AI, Keyword.put(config, :allow_private, false))
+      on_exit(fn -> Application.put_env(:firefly, AI, config) end)
+
+      provider = "never" |> FakeProvider.start_openai() |> FakeProvider.provider_fixture()
+      assert provider.allow_private
+
+      assert {:error, message} = Adapters.OpenAI.chat(say("Hi"), provider: provider)
+      assert message =~ "private address"
+      refute message =~ "allow private addresses"
+      refute_received {:ai_request, _}
+    end
   end
 
   describe "requests" do
