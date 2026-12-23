@@ -177,3 +177,6 @@ for config_key <- [
     ] do
   config :ueberauth, config_key, client_id: "test-client", client_secret: "test-secret"
 end
+
+# Its real readings would replace the ones tests report.
+config :telemetry_poller, default: false
