@@ -63,7 +63,7 @@ defmodule Firefly.Import do
     |> Repo.update!()
   end
 
-  @doc "Ends the run: `\"finished\"` or `\"failed\"` (with `error`), with its final counts and log."
+  @doc ~S|Ends the run: `"finished"` or `"failed"` (with `error`), with its final counts and log.|
   def finish_run(%Run{} = run, status, counts, new_lines, error \\ nil)
       when status in ["finished", "failed"] do
     run

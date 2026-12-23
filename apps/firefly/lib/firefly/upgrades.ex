@@ -28,8 +28,8 @@ defmodule Firefly.Upgrades do
 
   import Ecto.Query
 
-  alias Firefly.{Notifications, Repo, SiteSettings}
   alias Firefly.Accounts.User
+  alias Firefly.{Notifications, Repo, SiteSettings}
   alias Firefly.Plugins.HTTP
   alias Firefly.Rendering.Markdown
 

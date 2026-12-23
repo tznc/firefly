@@ -78,7 +78,9 @@ defmodule FireflyWeb.CategoryLive.Form do
   end
 
   defp save(socket, :edit, params) do
-    case Discussion.update_category(socket.assigns.category, params, socket.assigns.current_user) do
+    %{category: category, current_user: user} = socket.assigns
+
+    case Discussion.update_category(category, params, user) do
       {:ok, category} ->
         {:noreply,
          socket

@@ -9,8 +9,8 @@ defmodule FireflyWeb.Api.V1.SearchController do
   use FireflyWeb, :controller
   import FireflyWeb.Api.Helpers
 
-  alias Firefly.RateLimit
   alias Firefly.Discussion.Search
+  alias Firefly.RateLimit
 
   action_fallback(FireflyWeb.Api.V1.FallbackController)
 

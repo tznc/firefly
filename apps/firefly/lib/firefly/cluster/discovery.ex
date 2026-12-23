@@ -54,7 +54,9 @@ defmodule Firefly.Cluster.Discovery do
 
   defp start(state) do
     # The topologies are read on each start, so no password stays in this state.
-    case Cluster.Supervisor.start_link([state.topologies.(), [name: Firefly.Cluster.Supervisor]]) do
+    options = [name: Firefly.Cluster.Supervisor]
+
+    case Cluster.Supervisor.start_link([state.topologies.(), options]) do
       {:ok, pid} ->
         %{state | supervisor: pid, started_at: now()}
 

@@ -394,8 +394,8 @@ defmodule FireflyWeb.ForumComponents do
     assigns =
       assign(assigns, :tabs, [
         {"Latest", "/", true},
-        {"New", "/new", !!assigns.current_user},
-        {"Unread", "/unread", !!assigns.current_user},
+        {"New", "/new", assigns.current_user != nil},
+        {"Unread", "/unread", assigns.current_user != nil},
         {"Top", "/top", true}
       ])
 
@@ -601,7 +601,8 @@ defmodule FireflyWeb.ForumComponents do
 
   def like_button(assigns) do
     liked? =
-      !!assigns.current_user and Enum.any?(assigns.likers, &(&1.id == assigns.current_user.id))
+      assigns.current_user != nil and
+        Enum.any?(assigns.likers, &(&1.id == assigns.current_user.id))
 
     assigns = assign(assigns, liked?: liked?, tip: likers_tip(assigns.likers))
 

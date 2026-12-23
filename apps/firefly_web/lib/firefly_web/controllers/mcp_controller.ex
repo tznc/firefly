@@ -16,9 +16,9 @@ defmodule FireflyWeb.MCPController do
   """
   use FireflyWeb, :controller
 
-  alias Firefly.{RateLimit, SiteSettings}
   alias Firefly.Accounts.ApiKeys
   alias Firefly.AI.MCP
+  alias Firefly.{RateLimit, SiteSettings}
 
   plug(:enabled)
   plug(:same_origin)

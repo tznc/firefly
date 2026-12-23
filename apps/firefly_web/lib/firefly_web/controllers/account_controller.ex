@@ -7,8 +7,8 @@ defmodule FireflyWeb.AccountController do
   """
   use FireflyWeb, :controller
 
-  alias Firefly.RateLimit
   alias Firefly.Accounts.{AccountDeletion, AccountExport}
+  alias Firefly.RateLimit
 
   plug(:require_user)
 

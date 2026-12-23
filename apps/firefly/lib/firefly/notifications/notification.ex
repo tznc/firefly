@@ -36,8 +36,8 @@ defmodule Firefly.Notifications.Notification do
 
   use Ecto.Schema
   alias Firefly.Accounts.User
-  alias Firefly.Discussion.{Post, Thread}
   alias Firefly.Chat
+  alias Firefly.Discussion.{Post, Thread}
   alias Firefly.Messaging.{Conversation, Message}
   use Firefly.Changeset
 

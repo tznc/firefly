@@ -37,11 +37,11 @@ defmodule Firefly.Uploads do
   require Logger
 
   alias Firefly.{Accounts, Chat, Discussion, Jobs, Messaging, RateLimit, Repo, SiteSettings}
-  alias Firefly.Moderation.StaffLog
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Draft, Post}
   alias Firefly.Messaging.Message
-  alias Firefly.Uploads.{Processor, ScanWorker, Scanner, Storage, Upload}
+  alias Firefly.Moderation.StaffLog
+  alias Firefly.Uploads.{Processor, Scanner, ScanWorker, Storage, Upload}
 
   # Uploads stored processed their own way, attached as soon as they're made
   # (`site`: an image a site setting uses, such as the logo; `theme`: an

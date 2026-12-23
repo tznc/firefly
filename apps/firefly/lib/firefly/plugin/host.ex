@@ -89,9 +89,9 @@ defmodule Firefly.Plugin.Host do
     URLs
   }
 
-  alias Firefly.Moderation.{Flags, Posting}
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Post, Thread}
+  alias Firefly.Moderation.{Flags, Posting}
   alias Firefly.Plugin.{Manifest, Runner}
   alias Firefly.Plugins.{Bots, Egress, Fields, HTTP, Storage}
 

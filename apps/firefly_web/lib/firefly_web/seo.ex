@@ -17,10 +17,10 @@ defmodule FireflyWeb.SEO do
   """
   use Phoenix.Component
 
-  alias Firefly.{SEO, SiteSettings, Uploads}
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Category, Post, Thread}
   alias Firefly.Moderation.WatchedWords
+  alias Firefly.{SEO, SiteSettings, Uploads}
 
   # How many replies the structured data lists (the count is always exact).
   @max_comments 50

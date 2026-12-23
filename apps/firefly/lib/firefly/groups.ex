@@ -31,10 +31,10 @@ defmodule Firefly.Groups do
   import Ecto.Query
 
   alias Firefly.{Accounts, Groups, Notifications, Repo}
-  alias Firefly.Moderation.StaffLog
   alias Firefly.Accounts.User
   alias Firefly.Discussion.Post
   alias Firefly.Groups.{GroupRequest, Role, RoleMembership}
+  alias Firefly.Moderation.StaffLog
   alias Firefly.Notifications.Notification
 
   ## Listing and finding

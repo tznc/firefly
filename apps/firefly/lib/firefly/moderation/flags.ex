@@ -21,10 +21,10 @@ defmodule Firefly.Moderation.Flags do
   import Ecto.Query
 
   alias Firefly.{Accounts, Discussion, Notifications, Repo, SiteSettings, TrustLevels}
-  alias Firefly.Moderation.{Posting, StaffLog}
   alias Firefly.Accounts.User
   alias Firefly.Discussion.Post
   alias Firefly.Moderation.Flag
+  alias Firefly.Moderation.{Posting, StaffLog}
   alias Firefly.Notifications.Notification
   alias Firefly.URLs
 

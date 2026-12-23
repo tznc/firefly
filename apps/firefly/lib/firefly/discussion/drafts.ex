@@ -18,9 +18,9 @@ defmodule Firefly.Discussion.Drafts do
 
   import Ecto.Query
 
-  alias Firefly.Repo
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Category, Draft, Policy, Post, Thread}
+  alias Firefly.Repo
 
   @max_drafts 50
 

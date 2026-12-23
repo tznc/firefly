@@ -63,9 +63,9 @@ defmodule Firefly.Plugins do
 
   require Logger
 
-  alias Firefly.{Notifications, Plugin, Repo}
-  alias Firefly.Moderation.StaffLog
   alias Firefly.Accounts.User
+  alias Firefly.Moderation.StaffLog
+  alias Firefly.{Notifications, Plugin, Repo}
   alias Firefly.Plugin.{Graph, Manifest, Runner, Sandbox, Settings}
   alias Firefly.Plugins.{Bots, Events, Fields, Health, InstalledPlugin, Jobs, Storage}
 

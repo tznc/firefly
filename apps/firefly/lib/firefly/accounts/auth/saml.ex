@@ -37,10 +37,10 @@ defmodule Firefly.Accounts.Auth.SAML do
 
   import Ecto.Query, only: [from: 2]
 
-  alias Firefly.{Repo, SiteSettings, URLs}
   alias Firefly.Accounts.Auth
   alias Firefly.Accounts.Auth.{GroupSync, HTTP}
   alias Firefly.Accounts.Auth.SAML.{Metadata, Response}
+  alias Firefly.{Repo, SiteSettings, URLs}
 
   @request_seconds 600
   @ticket_seconds 120

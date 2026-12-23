@@ -121,7 +121,7 @@ defmodule Firefly.Accounts.Ignores do
     |> Repo.all()
   end
 
-  @doc "How `viewer` treats `target`: `\"mute\"`, `\"ignore\"` or nil."
+  @doc ~S(How `viewer` treats `target`: `"mute"`, `"ignore"` or nil.)
   def level(nil, _target), do: nil
 
   def level(%User{id: viewer_id}, %User{id: target_id}) do

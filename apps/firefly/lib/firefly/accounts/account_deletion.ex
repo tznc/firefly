@@ -26,8 +26,8 @@ defmodule Firefly.Accounts.AccountDeletion do
 
   import Ecto.Query
 
-  alias Firefly.{Discussion, Plugins, Repo}
   alias Firefly.Accounts.{User, UserSessions}
+  alias Firefly.{Discussion, Plugins, Repo}
   alias Firefly.Groups.{Role, RoleMembership}
   alias Firefly.Messaging.ConversationParticipant
   alias Firefly.Moderation.StaffLog

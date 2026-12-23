@@ -6,9 +6,9 @@ defmodule Firefly.Accounts.EmailConfirmation do
   require Logger
 
   alias Firefly.{Accounts, Mailer}
-  alias Firefly.Notifications.Emails
   alias Firefly.Accounts.User
   alias Firefly.Endpoint
+  alias Firefly.Notifications.Emails
 
   @salt "email confirmation"
   def token(%User{id: id, email: email}), do: Endpoint.sign(@salt, {id, email})

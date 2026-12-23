@@ -17,10 +17,10 @@ defmodule Firefly.Accounts.Passkeys do
 
   import Ecto.Query
 
-  alias Firefly.{Repo, Security, SiteSettings}
   alias Firefly.Accounts.{Auth, WebAuthn}
-  alias Firefly.Accounts.User
   alias Firefly.Accounts.TwoFactor.Credential
+  alias Firefly.Accounts.User
+  alias Firefly.{Repo, Security, SiteSettings}
 
   @doc "Whether passkeys can be added and used to log in."
   def enabled?, do: SiteSettings.get("passkeys") and Auth.password_login?()

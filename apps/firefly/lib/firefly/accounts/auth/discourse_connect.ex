@@ -37,11 +37,11 @@ defmodule Firefly.Accounts.Auth.DiscourseConnect do
 
   import Ecto.Query
 
-  alias Firefly.{Repo, SiteSettings, Uploads}
   alias Firefly.Accounts.Auth
   alias Firefly.Accounts.Auth.GroupSync
   alias Firefly.Accounts.{User, UserIdentity}
   alias Firefly.Rendering.LinkPreviews.Fetcher
+  alias Firefly.{Repo, SiteSettings, Uploads}
 
   @nonce_seconds 600
   @image_types ~w(image/png image/jpeg image/gif image/webp)

@@ -9,8 +9,8 @@ defmodule FireflyWeb.DiscourseConnectProviderController do
   """
   use FireflyWeb, :controller
 
-  alias Firefly.Accounts.User
   alias Firefly.Accounts.Auth.DiscourseConnectProvider, as: Provider
+  alias Firefly.Accounts.User
   alias Firefly.Moderation.Penalties
   alias FireflyWeb.Login
 

@@ -2417,10 +2417,14 @@ defmodule Firefly.Discussion do
   #
   # LiveViews subscribe to these topics to update in real time:
   #
-  #   * "forums:categories"       - {:category_created | :category_updated | :category_deleted, category}
-  #   * "forums:category:<id>"    - {:thread_created | :thread_updated | :thread_deleted | :thread_activity, thread}
+  #   * "forums:categories"       - {:category_created | :category_updated |
+  #                                 :category_deleted, category}
+  #   * "forums:category:<id>"    - {:thread_created | :thread_updated |
+  #                                 :thread_deleted | :thread_activity, thread}
   #   * "forums:threads"          - the same thread events, for every category
-  #   * "forums:thread:<id>"      - {:post_created | :post_updated | :post_deleted | :post_restored | :post_likes_changed, post} and the thread events for that thread
+  #   * "forums:thread:<id>"      - {:post_created | :post_updated | :post_deleted |
+  #                                 :post_restored | :post_likes_changed, post} and
+  #                                 the thread events for that thread
 
   @pubsub Firefly.PubSub
 

@@ -25,10 +25,10 @@ defmodule Firefly.Discussion.Polls do
 
   import Ecto.Query
 
-  alias Firefly.{Discussion, LocalTime, Repo}
-  alias Firefly.Moderation.{Posting, StaffLog}
   alias Firefly.Accounts.User
+  alias Firefly.{Discussion, LocalTime, Repo}
   alias Firefly.Discussion.{Poll, PollOption, PollVote, Post, Thread}
+  alias Firefly.Moderation.{Posting, StaffLog}
 
   @doc """
   The composer form's `params` as poll attrs for `Discussion.create_post/3` or

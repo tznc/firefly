@@ -24,8 +24,8 @@ defmodule Firefly.Accounts.Auth.DiscourseConnectProvider do
   import Ecto.Query
 
   alias Firefly.{Accounts, Endpoint, Repo, SiteSettings}
-  alias Firefly.Accounts.{TwoFactor, User}
   alias Firefly.Accounts.Auth.DiscourseConnectClient, as: Client
+  alias Firefly.Accounts.{TwoFactor, User}
   alias Firefly.Groups.Role
   alias Firefly.Moderation.StaffLog
 

@@ -13,10 +13,10 @@ defmodule Firefly.Moderation.StaffLog do
 
   import Ecto.Query
 
-  alias Firefly.Repo
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Category, Post, Tag, TagGroup, Thread}
   alias Firefly.Moderation.StaffAction
+  alias Firefly.Repo
 
   @actions ~w(
     thread.pin thread.unpin thread.close thread.open thread.archive thread.unarchive

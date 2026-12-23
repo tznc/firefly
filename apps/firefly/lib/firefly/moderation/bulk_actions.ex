@@ -20,8 +20,8 @@ defmodule Firefly.Moderation.BulkActions do
 
   import Ecto.Query
 
-  alias Firefly.{Discussion, Repo, TrustLevels}
   alias Firefly.Accounts.User
+  alias Firefly.{Discussion, Repo, TrustLevels}
   alias Firefly.Discussion.{Category, Tag, Thread}
 
   @policies %{

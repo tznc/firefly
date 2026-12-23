@@ -51,7 +51,7 @@ defmodule Firefly.Security.Challenge do
     }
   }
 
-  @doc "The challenge in use: `\"pow\"`, `\"turnstile\"`, `\"hcaptcha\"` or `\"off\"`."
+  @doc ~S(The challenge in use: `"pow"`, `"turnstile"`, `"hcaptcha"` or `"off"`.)
   def mode do
     if Keyword.get(config(), :enabled, true), do: setting_mode(), else: "off"
   end

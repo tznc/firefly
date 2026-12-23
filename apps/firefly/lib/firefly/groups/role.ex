@@ -94,7 +94,7 @@ defmodule Firefly.Groups.Role do
       else: changeset
   end
 
-  @doc "Whether the group is a staff group (\"admin\" or \"moderator\")."
+  @doc ~S|Whether the group is a staff group ("admin" or "moderator").|
   def staff?(%__MODULE__{name: name}), do: name in ~w(admin moderator)
 
   @doc "Whether the group is a trust level's, whose members are set automatically."

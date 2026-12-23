@@ -9,9 +9,9 @@ defmodule FireflyWeb.LDAPController do
   """
   use FireflyWeb, :controller
 
-  alias Firefly.RateLimit
   alias Firefly.Accounts.{Auth, User}
   alias Firefly.Accounts.Auth.LDAP
+  alias Firefly.RateLimit
   alias FireflyWeb.{InviteController, Login}
 
   def request(conn, _params), do: redirect(conn, to: ~p"/login/ldap")

@@ -18,10 +18,10 @@ defmodule FireflyWeb.Login do
   import Phoenix.Controller
   import Plug.Conn
 
-  alias Firefly.{Repo, Security}
   alias Firefly.Accounts.{TwoFactor, WebAuthn}
-  alias Firefly.Moderation.Penalties
   alias Firefly.Accounts.User
+  alias Firefly.Moderation.Penalties
+  alias Firefly.{Repo, Security}
 
   @pending_seconds 600
 

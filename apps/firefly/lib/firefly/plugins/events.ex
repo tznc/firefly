@@ -44,8 +44,8 @@ defmodule Firefly.Plugins.Events do
 
   import Ecto.Query
 
-  alias Firefly.{Discussion, Plugins, Repo}
   alias Firefly.Accounts.User
+  alias Firefly.{Discussion, Plugins, Repo}
   alias Firefly.Discussion.{Post, Thread}
   alias Firefly.Plugins.EventWorker
   alias Firefly.URLs

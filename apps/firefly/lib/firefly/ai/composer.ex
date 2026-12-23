@@ -12,8 +12,8 @@ defmodule Firefly.AI.Composer do
 
   import Ecto.Query
 
-  alias Firefly.{AI, Repo, SiteSettings}
   alias Firefly.Accounts.User
+  alias Firefly.{AI, Repo, SiteSettings}
   alias Firefly.AI.Prompts
   alias Firefly.Discussion.Tag
 

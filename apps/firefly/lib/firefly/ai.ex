@@ -350,9 +350,10 @@ defmodule Firefly.AI do
   """
   def chat(user, feature, messages, opts \\ []) do
     with {:ok, provider} <- check(user, feature) do
-      provider
-      |> ProviderConfig.module()
-      |> apply(:chat, [messages, Keyword.put(opts, :provider, provider)])
+      adapter = ProviderConfig.module(provider)
+
+      messages
+      |> adapter.chat(Keyword.put(opts, :provider, provider))
       |> answered(feature, user, provider)
     end
   end

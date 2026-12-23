@@ -8,8 +8,8 @@ defmodule FireflyWeb.StaffLive.Tags do
 
   on_mount({FireflyWeb.UserAuth, :require_user})
 
-  alias Firefly.Repo
   alias Firefly.Discussion.{Tag, Tags}
+  alias Firefly.Repo
 
   @impl true
   def mount(_params, _session, socket) do

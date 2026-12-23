@@ -119,10 +119,10 @@ defmodule Firefly.Accounts.MagicLinks do
   """
   def redeem(token) when is_binary(token) do
     with true <- enabled?() || {:error, :invalid} do
-      now = DateTime.utc_now(:second)
+      link = select(valid(token), [t], {t.user_id, t.email})
 
       # Only the first of two clicks racing with one link gets it.
-      case Repo.update_all(select(valid(token), [t], {t.user_id, t.email}), set: [used_at: now]) do
+      case Repo.update_all(link, set: [used_at: DateTime.utc_now(:second)]) do
         {1, [{nil, email}]} -> sign_up(email)
         {1, [{user_id, _email}]} -> user(user_id)
         _none -> {:error, :invalid}

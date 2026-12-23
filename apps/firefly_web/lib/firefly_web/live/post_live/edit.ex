@@ -12,8 +12,8 @@ defmodule FireflyWeb.PostLive.Edit do
   on_mount({FireflyWeb.UserAuth, :require_user})
 
   alias Firefly.{Accounts, Discussion}
-  alias Firefly.Moderation.Posting
   alias Firefly.Discussion.Post
+  alias Firefly.Moderation.Posting
   alias FireflyWeb.Editor
 
   import FireflyWeb.Drafting

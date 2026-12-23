@@ -16,8 +16,8 @@ defmodule FireflyWeb.Admin.Logged do
       in place.
   """
 
-  alias Firefly.Moderation.StaffLog
   alias Firefly.Groups.RoleMembership
+  alias Firefly.Moderation.StaffLog
 
   defmacro __using__(as: type) do
     quote do

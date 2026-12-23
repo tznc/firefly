@@ -26,9 +26,9 @@ defmodule Firefly.Moderation.Posting do
   import Ecto.Query, only: [from: 2]
 
   alias Firefly.{Accounts, Backups, Discussion, RateLimit, Repo, SiteSettings, TrustLevels}
-  alias Firefly.Moderation.Penalties
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Post, Thread}
+  alias Firefly.Moderation.Penalties
 
   def check(%User{} = user) do
     with :ok <- check(user, :like) do

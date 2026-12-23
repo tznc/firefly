@@ -31,7 +31,7 @@ defmodule Firefly.Moderation.ThreadTimer do
     |> validate_inclusion(:action, @actions)
   end
 
-  @doc "What the timer will do, for people: \"close\" becomes \"Closes\"."
+  @doc ~S(What the timer will do, for people: "close" becomes "Closes".)
   def label(%__MODULE__{action: "close"}), do: "Closes"
   def label(%__MODULE__{action: "open"}), do: "Reopens"
   def label(%__MODULE__{action: "delete"}), do: "Will be deleted"

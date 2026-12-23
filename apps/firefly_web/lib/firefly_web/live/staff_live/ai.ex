@@ -11,7 +11,7 @@ defmodule FireflyWeb.StaffLive.AI do
   on_mount({FireflyWeb.UserAuth, :require_user})
 
   alias Firefly.{AI, SiteSettings}
-  alias Firefly.AI.{ProviderConfig, Prompts, Usage}
+  alias Firefly.AI.{Prompts, ProviderConfig, Usage}
 
   @impl true
   def mount(_params, _session, socket) do

@@ -21,10 +21,10 @@ defmodule Firefly.Notifications.Subscriptions do
   """
   import Ecto.Query
 
-  alias Firefly.Repo
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Category, Tag, Thread}
   alias Firefly.Notifications.{CategoryWatch, TagWatch, Watch}
+  alias Firefly.Repo
 
   @levels ~w(watching tracking normal muted)
   @notified ~w(watching tracking)

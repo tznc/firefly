@@ -117,8 +117,8 @@ defmodule FireflyWeb do
       import FireflyWeb.AIComponents
       import FireflyWeb.Authorization
 
-      alias Phoenix.LiveView.JS
       alias FireflyWeb.Layouts
+      alias Phoenix.LiveView.JS
 
       unquote(verified_routes())
     end

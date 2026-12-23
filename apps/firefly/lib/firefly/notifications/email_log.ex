@@ -14,8 +14,8 @@ defmodule Firefly.Notifications.EmailLog do
 
   require Logger
 
-  alias Firefly.{Mailer, Repo, SiteSettings}
   alias Firefly.Accounts.User
+  alias Firefly.{Mailer, Repo, SiteSettings}
   alias Firefly.Moderation.StaffLog
   alias Firefly.Notifications.Emails
 

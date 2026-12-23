@@ -10,8 +10,8 @@ defmodule FireflyWeb.StaffLive.Review do
   on_mount({FireflyWeb.UserAuth, :require_user})
 
   alias Firefly.{Chat, Repo}
-  alias Firefly.Moderation.{Akismet, Penalties, Review}
   alias Firefly.Discussion.Post
+  alias Firefly.Moderation.{Akismet, Penalties, Review}
   alias Firefly.Moderation.Flag
 
   @impl true

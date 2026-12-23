@@ -6,8 +6,8 @@ defmodule FireflyWeb.AuthLive.MagicLink do
   """
   use FireflyWeb, :live_view
 
-  alias Firefly.RateLimit
   alias Firefly.Accounts.MagicLinks
+  alias Firefly.RateLimit
   alias FireflyWeb.BotChallenge
 
   @impl true

@@ -28,10 +28,10 @@ defmodule Firefly.Rendering.LinkPreviews do
   import Ecto.Query
   require Logger
 
-  alias Firefly.{Repo, SiteSettings, Uploads}
-  alias Firefly.Rendering.OEmbed
   alias Firefly.Discussion.Post
   alias Firefly.Rendering.LinkPreviews.{Fetcher, LinkPreview, Parser}
+  alias Firefly.Rendering.OEmbed
+  alias Firefly.{Repo, SiteSettings, Uploads}
 
   @max_per_post 5
   @max_html 2 * 1024 * 1024

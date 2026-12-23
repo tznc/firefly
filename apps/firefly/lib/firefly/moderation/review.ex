@@ -27,11 +27,11 @@ defmodule Firefly.Moderation.Review do
 
   import Ecto.Query
 
-  alias Firefly.{Discussion, Notifications, Repo}
-  alias Firefly.Moderation.{Penalties, StaffLog}
   alias Firefly.Accounts.User
+  alias Firefly.{Discussion, Notifications, Repo}
   alias Firefly.Discussion.Post
   alias Firefly.Moderation.Flag
+  alias Firefly.Moderation.{Penalties, StaffLog}
   alias Firefly.Plugins.Events
 
   @topic "staff:review"

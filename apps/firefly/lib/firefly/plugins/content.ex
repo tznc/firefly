@@ -139,7 +139,8 @@ defmodule Firefly.Plugins.Content do
     names = Enum.map_join(names, "|", &Regex.escape/1)
 
     Regex.compile!(
-      "\\[(#{names})((?:\\s+[a-z_]+=(?:\"[^\"]*\"|[^\\s\\]\"]+))*)\\s*\\](?:(.*?)\\[/\\1\\])?",
+      "\\[(#{names})" <>
+        ~S{((?:\s+[a-z_]+=(?:"[^"]*"|[^\s\]"]+))*)\s*\](?:(.*?)\[/\1\])?},
       "s"
     )
   end

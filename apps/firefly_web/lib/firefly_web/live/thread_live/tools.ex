@@ -11,8 +11,8 @@ defmodule FireflyWeb.ThreadLive.Tools do
   on_mount({FireflyWeb.UserAuth, :require_user})
 
   alias Firefly.{Discussion, Repo}
-  alias Firefly.Moderation.{Posting, TopicTimers, TopicTools}
   alias Firefly.Discussion.{Post, Thread}
+  alias Firefly.Moderation.{Posting, TopicTimers, TopicTools}
   alias Firefly.Moderation.ThreadTimer
 
   @units %{"minutes" => 60, "hours" => 3600, "days" => 86_400}
@@ -107,7 +107,9 @@ defmodule FireflyWeb.ThreadLive.Tools do
     %{thread: thread, current_user: user} = socket.assigns
     username = (params["username"] || "") |> String.trim() |> String.trim_leading("@")
 
-    with %{} = owner <- Firefly.Accounts.get_user_by_username(username) || {:error, :no_such_user},
+    owner = Firefly.Accounts.get_user_by_username(username)
+
+    with %{} <- owner || {:error, :no_such_user},
          {:ok, count} <- TopicTools.change_owner(thread, params["post_ids"] || [], owner, user) do
       {:noreply,
        socket

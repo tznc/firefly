@@ -68,7 +68,7 @@ defmodule FireflyWeb.StaffLive.User do
       to_form(
         %{
           "level" => to_string(user.trust_level),
-          "locked" => to_string(!!user.manual_locked_trust_level)
+          "locked" => to_string(not is_nil(user.manual_locked_trust_level))
         },
         as: :trust
       )
