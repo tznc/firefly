@@ -219,7 +219,8 @@ defmodule Firefly.SiteSettings do
         type: :boolean,
         label: "Require two-factor for staff",
         default: false,
-        help: "Admins must set up two-factor authentication before they can use the site."
+        help:
+          "Admins and moderators must set up two-factor authentication before they can use the site."
       },
       %{
         key: "ldap_replaces_password",

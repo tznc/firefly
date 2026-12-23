@@ -17,8 +17,8 @@ defmodule Firefly.Accounts.TwoFactor do
   key. Logging in then asks for a code or a key (see
   `FireflyWeb.TwoFactorController`), attempts rate-limited per user;
   after social and SSO logins too unless the `two_factor_sso_logins` site
-  setting is off. With `enforce_two_factor_staff` on, admins must set it
-  up before using the site. Admins can reset a member's two-factor (it's
+  setting is off. With `enforce_two_factor_staff` on, staff (admins and
+  moderators) must set it up before using the site. Admins can reset a member's two-factor (it's
   staff-logged), e.g. when they've lost every factor.
   """
 
@@ -55,7 +55,7 @@ defmodule Firefly.Accounts.TwoFactor do
 
   @doc "Whether `user` is staff who must set up two-factor before going on."
   def must_enroll?(%User{} = user) do
-    SiteSettings.get("enforce_two_factor_staff") and Accounts.admin?(user) and not enabled?(user)
+    SiteSettings.get("enforce_two_factor_staff") and Accounts.staff?(user) and not enabled?(user)
   end
 
   def must_enroll?(_nobody), do: false
