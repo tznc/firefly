@@ -1076,6 +1076,18 @@ defmodule Firefly.Discussion do
   end
 
   @doc """
+  Whether anyone but `user` has posted in `thread`. Deleted posts count, as
+  staff can restore them.
+  """
+  def others_posted?(%Thread{id: thread_id}, %User{id: user_id}) do
+    Repo.exists?(
+      from(p in Post,
+        where: p.thread_id == ^thread_id and (is_nil(p.user_id) or p.user_id != ^user_id)
+      )
+    )
+  end
+
+  @doc """
   Gets a thread by id.
 
   Maybe returns a thread.
