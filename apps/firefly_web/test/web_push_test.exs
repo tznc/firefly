@@ -6,6 +6,7 @@ defmodule FireflyWeb.WebPushTest do
   alias Firefly.{Accounts, Notifications, Repo}
   alias Firefly.Notifications.WebPush
   alias Firefly.Notifications.WebPush.{Encryption, Subscription, VAPID}
+  alias Firefly.Plugins.HTTP
 
   # A push service: records each push and answers 201, or 410 for a
   # subscription the browser dropped.
@@ -34,12 +35,20 @@ defmodule FireflyWeb.WebPushTest do
     )
 
     on_exit(fn -> Application.put_env(:firefly, WebPush, previous) end)
+    allow_private(true)
 
     server = start_supervised!({Bandit, plug: {FakePushService, self()}, port: 0, ip: :loopback})
     {:ok, {_ip, port}} = ThousandIsland.listener_info(server)
 
     user = away(user_fixture())
     %{user: user, base: "http://localhost:#{port}", public: public}
+  end
+
+  # The fake push service is on this machine.
+  defp allow_private(value) do
+    previous = Application.get_env(:firefly, HTTP, [])
+    Application.put_env(:firefly, HTTP, allow_private: value)
+    on_exit(fn -> Application.put_env(:firefly, HTTP, previous) end)
   end
 
   defp away(user) do
@@ -98,6 +107,7 @@ defmodule FireflyWeb.WebPushTest do
     assert_received {:push, "/push/abc", headers, body}
     assert headers["content-encoding"] == "aes128gcm"
     assert headers["ttl"] == "86400"
+    assert "http://" <> headers["host"] == ctx.base
     assert "vapid t=" <> _ = headers["authorization"]
     assert headers["authorization"] =~ ", k=#{ctx.public}"
 
@@ -129,6 +139,15 @@ defmodule FireflyWeb.WebPushTest do
 
     assert_received {:push, "/gone", _, _}
     refute Repo.get(Subscription, device.subscription.id)
+  end
+
+  test "nothing is sent to an endpoint on a private address", ctx do
+    allow_private(false)
+    device = browser(ctx.user, ctx.base <> "/push/abc")
+
+    assert ExUnit.CaptureLog.capture_log(fn -> notify(ctx.user) end) =~ "private address"
+    refute_received {:push, _, _, _}
+    refute Repo.get!(Subscription, device.subscription.id).last_used_at
   end
 
   test "nothing is pushed or shown without VAPID keys", %{conn: conn} = ctx do
