@@ -32,7 +32,7 @@ defmodule Firefly.Discussion.PolicyTest do
     {:ok, thread} = Discussion.create_thread(category, author, %{title: "T", body: "B"})
     {:ok, _} = Discussion.create_post(thread, member, %{body: "reply"})
 
-    {:ok, author: author, member: member, admin: admin, thread: thread}
+    {:ok, author: author, member: member, admin: admin, thread: thread, category: category}
   end
 
   test ":manage_category is for admins", %{member: member, admin: admin} do
@@ -42,12 +42,27 @@ defmodule Firefly.Discussion.PolicyTest do
   end
 
   test "threads can be changed by their author and admins", ctx do
-    for action <- [:update_thread, :delete_thread] do
-      assert :ok = Policy.authorize(action, ctx.author, ctx.thread)
-      assert :ok = Policy.authorize(action, ctx.admin, ctx.thread)
-      # Replying to a thread doesn't make you its author
-      assert {:error, :unauthorized} = Policy.authorize(action, ctx.member, ctx.thread)
-      assert {:error, :unauthenticated} = Policy.authorize(action, nil, ctx.thread)
-    end
+    assert :ok = Policy.authorize(:update_thread, ctx.author, ctx.thread)
+    assert :ok = Policy.authorize(:update_thread, ctx.admin, ctx.thread)
+    # Replying to a thread doesn't make you its author
+    assert {:error, :unauthorized} = Policy.authorize(:update_thread, ctx.member, ctx.thread)
+    assert {:error, :unauthenticated} = Policy.authorize(:update_thread, nil, ctx.thread)
+  end
+
+  test "authors delete their threads until someone else posts in them; admins always", ctx do
+    {:ok, own} = Discussion.create_thread(ctx.category, ctx.author, %{title: "Mine", body: "B"})
+    assert :ok = Policy.authorize(:delete_thread, ctx.author, own)
+    {:ok, _} = Discussion.create_post(own, ctx.author, %{body: "More"})
+    assert :ok = Policy.authorize(:delete_thread, ctx.author, own)
+    assert {:error, :unauthorized} = Policy.authorize(:delete_thread, ctx.member, own)
+    assert {:error, :unauthenticated} = Policy.authorize(:delete_thread, nil, own)
+
+    {:ok, reply} = Discussion.create_post(own, ctx.member, %{body: "reply"})
+    assert {:error, :unauthorized} = Policy.authorize(:delete_thread, ctx.author, own)
+    assert :ok = Policy.authorize(:delete_thread, ctx.admin, own)
+
+    # A deleted reply can still be restored by staff.
+    {:ok, _} = Discussion.delete_post(reply, ctx.member)
+    assert {:error, :unauthorized} = Policy.authorize(:delete_thread, ctx.author, own)
   end
 end

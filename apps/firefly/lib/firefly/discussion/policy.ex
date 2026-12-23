@@ -15,7 +15,8 @@ defmodule Firefly.Discussion.Policy do
       without groups of its own follows its parent's), and staff; in an
       open category, everyone (reading is `:view_category`'s business)
     * `:update_thread` (rename, retag), `:delete_thread` - the thread's
-      author (unless it's archived) and staff; renaming and retagging
+      author (unless it's archived; deleting, only until someone else posts
+      in it, as their posts would go too) and staff; renaming and retagging
       also regulars (trust level 3, see `Firefly.TrustLevels`), on
       threads that aren't archived
     * `:move_thread` (to another category) - staff, and regulars on
@@ -175,9 +176,12 @@ defmodule Firefly.Discussion.Policy do
   # Archived threads are read-only, except to staff.
   def authorize(action, %User{} = user, %Thread{} = thread)
       when action in [:update_thread, :delete_thread] do
+    author? = Discussion.thread_author_id(thread) == user.id
+
     cond do
       Thread.archived?(thread) -> staff(user)
-      Discussion.thread_author_id(thread) == user.id -> :ok
+      author? and action == :update_thread -> :ok
+      author? and not Discussion.others_posted?(thread, user) -> :ok
       action == :update_thread -> trusted(user, 3)
       true -> staff(user)
     end
