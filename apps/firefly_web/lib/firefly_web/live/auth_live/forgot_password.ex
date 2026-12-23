@@ -7,8 +7,8 @@ defmodule FireflyWeb.AuthLive.ForgotPassword do
 
   on_mount({FireflyWeb.UserAuth, :password_login})
 
-  alias Firefly.RateLimit
   alias Firefly.Accounts.PasswordReset
+  alias Firefly.RateLimit
   alias FireflyWeb.BotChallenge
 
   @sent "If an account with a password uses that email, we've sent it a link to reset the password."

@@ -18,10 +18,10 @@ defmodule Firefly.Rendering.Emoji do
 
   import Ecto.Query
 
-  alias Firefly.{Repo, SiteSettings, Uploads}
+  alias Firefly.Accounts.User
   alias Firefly.Moderation.StaffLog
   alias Firefly.Rendering.Emoji.CustomEmoji
-  alias Firefly.Accounts.User
+  alias Firefly.{Repo, SiteSettings, Uploads}
 
   @standard_path Path.expand("../../../priv/static/vendor/emoji.json", __DIR__)
   @external_resource @standard_path

@@ -25,9 +25,9 @@ defmodule Firefly.Accounts.TwoFactor do
   import Ecto.Query
 
   alias Firefly.{Accounts, Repo, Security, SiteSettings}
-  alias Firefly.Moderation.StaffLog
-  alias Firefly.Accounts.User
   alias Firefly.Accounts.TwoFactor.{BackupCode, Credential, Totp}
+  alias Firefly.Accounts.User
+  alias Firefly.Moderation.StaffLog
 
   @backup_codes 10
 

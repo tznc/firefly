@@ -5,11 +5,11 @@ defmodule Firefly.Notifications.Emails do
   """
 
   import Swoosh.Email
-  alias Firefly.Rendering.Markdown
-  alias Firefly.SiteSettings
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Post, Thread}
   alias Firefly.Messaging.{Conversation, Message}
+  alias Firefly.Rendering.Markdown
+  alias Firefly.SiteSettings
 
   @watching "You're getting this because you watch this thread, its category or one of its tags."
   @mentioned "You're getting this because you were mentioned."

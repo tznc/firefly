@@ -33,7 +33,7 @@ defmodule Firefly.URLs do
   @doc "This site's SAML service provider metadata."
   def saml_metadata_url, do: url(["saml", "metadata"])
 
-  @doc "A group's page (`tab`: e.g. `\"members\"`, `\"requests\"`)."
+  @doc ~S|A group's page (`tab`: e.g. `"members"`, `"requests"`).|
   def group_url(group, tab \\ nil)
   def group_url(group, nil), do: url(["groups", group.name])
   def group_url(group, tab), do: url(["groups", group.name, tab])

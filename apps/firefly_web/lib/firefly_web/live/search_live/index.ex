@@ -15,8 +15,8 @@ defmodule FireflyWeb.SearchLive.Index do
   """
   use FireflyWeb, :live_view
 
-  alias Firefly.{Discussion, RateLimit}
   alias Firefly.AI.SemanticSearch
+  alias Firefly.{Discussion, RateLimit}
   alias Firefly.Discussion.Search
 
   @controls ~w(category tag user in order muted mode)

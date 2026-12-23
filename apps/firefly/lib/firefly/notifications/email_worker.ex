@@ -16,9 +16,9 @@ defmodule Firefly.Notifications.EmailWorker do
       states: :all
     ]
 
-  alias Firefly.{Mailer, Notifications, Repo}
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Post, Thread}
+  alias Firefly.{Mailer, Notifications, Repo}
   alias Firefly.Messaging.{Conversation, Message}
   alias Firefly.Notifications.{Emails, Notification}
 

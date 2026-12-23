@@ -21,10 +21,10 @@ defmodule Firefly.Notifications.MailingList do
 
   import Ecto.Query
 
-  alias Firefly.{Repo, SiteSettings}
   alias Firefly.Accounts.{Ignores, User}
   alias Firefly.Discussion.{Policy, Post, Thread}
   alias Firefly.Notifications.{EmailWorker, Subscriptions}
+  alias Firefly.{Repo, SiteSettings}
 
   @doc "Whether the site offers mailing list mode."
   def enabled?, do: SiteSettings.get("mailing_list_mode")

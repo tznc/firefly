@@ -35,8 +35,8 @@ defmodule Firefly.Plugins.UI do
   per plugin and caller.
   """
 
-  alias Firefly.{Plugin, Plugins, RateLimit}
   alias Firefly.Accounts.User
+  alias Firefly.{Plugin, Plugins, RateLimit}
   alias Firefly.Plugin.Runner
   alias Firefly.Plugins.{Content, Storage}
 

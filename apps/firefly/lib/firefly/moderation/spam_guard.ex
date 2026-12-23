@@ -15,10 +15,10 @@ defmodule Firefly.Moderation.SpamGuard do
   """
   use Firefly.Changeset
 
-  alias Firefly.{SiteSettings, TrustLevels}
-  alias Firefly.Discussion.Mentions
   alias Firefly.Accounts.User
+  alias Firefly.Discussion.Mentions
   alias Firefly.Moderation.{Screening, WatchedWords}
+  alias Firefly.{SiteSettings, TrustLevels}
 
   @link_regex ~r{\bhttps?://|\bwww\.}i
   @image_regex ~r{!\[[^\]]*\]\(|<img\b}i

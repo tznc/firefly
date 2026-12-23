@@ -17,8 +17,8 @@ defmodule Firefly.Notifications.FanOut do
 
   import Ecto.Query, only: [from: 2, where: 2, order_by: 2, first: 1, select: 3]
 
-  alias Firefly.{Discussion, Groups, Messaging, Notifications, Repo}
   alias Firefly.Accounts.{Ignores, User}
+  alias Firefly.{Discussion, Groups, Messaging, Notifications, Repo}
   alias Firefly.Discussion.{Mentions, Policy, Post, Thread}
   alias Firefly.Messaging.{Conversation, Message}
   alias Firefly.Notifications.{EmailWorker, MailingList, Notification, Subscriptions}

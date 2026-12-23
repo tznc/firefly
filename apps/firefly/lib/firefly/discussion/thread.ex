@@ -8,9 +8,9 @@ defmodule Firefly.Discussion.Thread do
 
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Category, Post, Tag}
+  alias Firefly.Discussion.Slugs.ThreadTitleSlug
   alias Firefly.Moderation.ThreadTimer
   alias Firefly.Notifications.Watch
-  alias Firefly.Discussion.Slugs.ThreadTitleSlug
 
   schema "forums_threads" do
     field(:title, :string)

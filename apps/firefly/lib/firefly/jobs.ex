@@ -63,10 +63,8 @@ defmodule Firefly.Jobs do
   @spec run_at(:TopicTimers | :BookmarkReminders, DateTime.t()) :: {:ok, Oban.Job.t()}
   def run_at(name, %DateTime{} = at) when name in [:TopicTimers, :BookmarkReminders] do
     # Not unique: each timer gets its own run, whatever else is scheduled.
-    name
-    |> Firefly.Jobs.Periodic.worker()
-    |> apply(:new, [%{}, [scheduled_at: at, unique: false]])
-    |> insert()
+    worker = Firefly.Jobs.Periodic.worker(name)
+    insert(worker.new(%{}, scheduled_at: at, unique: false))
   end
 
   @doc "The configured queues' names."

@@ -28,13 +28,13 @@ defmodule Firefly.Moderation.TopicTools do
 
   import Ecto.Query
 
-  alias Firefly.{Discussion, Notifications, Repo}
-  alias Firefly.Discussion.{Drafts, Solved}
-  alias Firefly.Moderation.StaffLog
-  alias Firefly.Discussion.{Category, Policy, Post}
-  alias Firefly.Notifications.{Notification, Subscriptions}
   alias Firefly.Accounts.User
+  alias Firefly.{Discussion, Notifications, Repo}
+  alias Firefly.Discussion.{Category, Policy, Post}
+  alias Firefly.Discussion.{Drafts, Solved}
   alias Firefly.Discussion.{Thread, ThreadRead}
+  alias Firefly.Moderation.StaffLog
+  alias Firefly.Notifications.{Notification, Subscriptions}
   alias Firefly.URLs
 
   @doc """

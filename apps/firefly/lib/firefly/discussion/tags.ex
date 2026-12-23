@@ -17,9 +17,9 @@ defmodule Firefly.Discussion.Tags do
   import Ecto.Query
 
   alias Firefly.{Accounts, Discussion, Repo}
-  alias Firefly.Moderation.StaffLog
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Tag, TagGroup}
+  alias Firefly.Moderation.StaffLog
   alias Firefly.Notifications.TagWatch
 
   @doc "Every group, by name, with its tags."

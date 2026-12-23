@@ -60,7 +60,10 @@ defmodule FireflyWeb.BookmarkLive.Index do
 
       {:error, reason} ->
         {:noreply,
-         socket |> assign(:editing, nil) |> put_flash(:error, Bookmarks.message(reason)) |> load()}
+         socket
+         |> assign(:editing, nil)
+         |> put_flash(:error, Bookmarks.message(reason))
+         |> load()}
     end
   end
 

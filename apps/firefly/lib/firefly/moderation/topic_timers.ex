@@ -18,8 +18,8 @@ defmodule Firefly.Moderation.TopicTimers do
   import Ecto.Query
   require Logger
 
-  alias Firefly.{Discussion, Repo}
   alias Firefly.Accounts.User
+  alias Firefly.{Discussion, Repo}
   alias Firefly.Discussion.Thread
   alias Firefly.Moderation.{StaffLog, ThreadTimer}
 

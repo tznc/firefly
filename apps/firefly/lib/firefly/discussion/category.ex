@@ -14,9 +14,9 @@ defmodule Firefly.Discussion.Category do
   use Ecto.Schema
   use Firefly.Changeset
 
+  alias Firefly.Discussion.Slugs.CategoryTitleSlug
   alias Firefly.Discussion.Thread
   alias Firefly.Groups.Role
-  alias Firefly.Discussion.Slugs.CategoryTitleSlug
 
   schema "forums_categories" do
     field(:title, :string)

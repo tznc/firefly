@@ -7,9 +7,9 @@ defmodule FireflyWeb.StaffLive.Emoji do
 
   on_mount({FireflyWeb.UserAuth, :require_user})
 
-  alias Firefly.{Repo, Uploads}
   alias Firefly.Rendering.Emoji
   alias Firefly.Rendering.Emoji.CustomEmoji
+  alias Firefly.{Repo, Uploads}
 
   @impl true
   def mount(_params, _session, socket) do

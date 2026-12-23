@@ -9,8 +9,8 @@ defmodule Firefly.Accounts.UserIPs do
 
   import Ecto.Query
 
-  alias Firefly.Repo
   alias Firefly.Accounts.User
+  alias Firefly.Repo
 
   @refresh_seconds 600
 

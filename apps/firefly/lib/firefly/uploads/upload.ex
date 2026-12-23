@@ -25,8 +25,8 @@ defmodule Firefly.Uploads.Upload do
   use Ecto.Schema
 
   alias Firefly.Accounts.User
-  alias Firefly.Discussion.Post
   alias Firefly.Chat
+  alias Firefly.Discussion.Post
   alias Firefly.Messaging.Message
 
   @kinds ~w(post message chat avatar background emoji preview site theme)

@@ -32,9 +32,9 @@ defmodule Firefly.Analytics do
 
   import Ecto.Query
 
-  alias Firefly.{Repo, SiteSettings}
   alias Firefly.Analytics.Buffer
   alias Firefly.Discussion.{Post, Thread}
+  alias Firefly.{Repo, SiteSettings}
 
   @kinds ~w(logged_in anonymous crawler api)
   @labels %{

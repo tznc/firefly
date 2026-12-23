@@ -41,9 +41,9 @@ defmodule Firefly.Themes do
 
   import Ecto.Query
 
-  alias Firefly.{Packages, Repo, SiteSettings, Uploads}
   alias Firefly.Accounts.User
   alias Firefly.Moderation.StaffLog
+  alias Firefly.{Packages, Repo, SiteSettings, Uploads}
   alias Firefly.Themes.{Contrast, Palette, Scrubber, Theme, ThemeAsset}
 
   @cache {__MODULE__, :css}

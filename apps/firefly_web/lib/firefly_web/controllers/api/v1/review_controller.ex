@@ -6,9 +6,9 @@ defmodule FireflyWeb.Api.V1.ReviewController do
   use FireflyWeb, :controller
   import FireflyWeb.Api.Helpers
 
-  alias Firefly.Repo
   alias Firefly.Discussion.Post
   alias Firefly.Moderation.Review
+  alias Firefly.Repo
   alias FireflyWeb.Api.Pagination
   alias FireflyWeb.Api.V1.PostJSON
 

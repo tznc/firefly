@@ -144,7 +144,7 @@ defmodule FireflyWeb.Session do
   """
   defdelegate reload_pages(user), to: UserSessions
 
-  def logged_in?(conn), do: !!current_user(conn)
+  def logged_in?(conn), do: not is_nil(current_user(conn))
 
   def admin?(conn) do
     case current_user(conn) do

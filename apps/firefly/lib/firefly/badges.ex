@@ -26,11 +26,11 @@ defmodule Firefly.Badges do
 
   import Ecto.Query
 
-  alias Firefly.{Notifications, Repo}
-  alias Firefly.Moderation.StaffLog
   alias Firefly.Accounts.User
   alias Firefly.Badges.{Badge, UserBadge}
   alias Firefly.Discussion.{Policy, Post}
+  alias Firefly.Moderation.StaffLog
+  alias Firefly.{Notifications, Repo}
 
   # The published posts of a query's `p`.
   @published "p.deleted_at IS NULL AND p.queued_at IS NULL AND p.hidden_at IS NULL"

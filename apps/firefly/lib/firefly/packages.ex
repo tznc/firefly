@@ -60,11 +60,11 @@ defmodule Firefly.Packages do
 
   use Boundary, top_level?: true, check: [out: false], exports: [Package, Archive]
 
-  alias Firefly.{Plugins, Repo, Themes}
   alias Firefly.Accounts.User
   alias Firefly.Moderation.StaffLog
   alias Firefly.Packages.{Archive, Legacy, Package}
   alias Firefly.Plugin.{Graph, Manifest, Settings}
+  alias Firefly.{Plugins, Repo, Themes}
   alias Firefly.Rendering.LinkPreviews.Fetcher
   alias Firefly.Themes.Theme
 
@@ -334,7 +334,9 @@ defmodule Firefly.Packages do
       installed_by_id: admin.id
     }
 
-    grant? = Manifest.plugin?(manifest) and Manifest.theme?(manifest) and !!opts[:grant_theme]
+    grant? =
+      Manifest.plugin?(manifest) and Manifest.theme?(manifest) and
+        opts[:grant_theme] not in [nil, false]
 
     attrs =
       if grant? and is_nil(current && current.theme_granted_at),

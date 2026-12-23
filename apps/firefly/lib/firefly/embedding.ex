@@ -76,7 +76,8 @@ defmodule Firefly.Embedding do
   def host_for(url) when is_binary(url) do
     with %URI{scheme: scheme, host: host, port: port, path: path}
          when scheme in ["http", "https"] and is_binary(host) <- URI.parse(url),
-         %EmbeddableHost{} = embeddable <- Repo.get_by(EmbeddableHost, host: host_key(host, port)),
+         key = host_key(host, port),
+         %EmbeddableHost{} = embeddable <- Repo.get_by(EmbeddableHost, host: key),
          true <- path_allowed?(embeddable, path || "/") do
       embeddable
     else

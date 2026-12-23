@@ -32,11 +32,11 @@ defmodule Firefly.Discussion.Search do
 
   import Ecto.Query
 
-  alias Firefly.Repo
-  alias Firefly.Discussion.Tags
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Category, Policy, Post, Tag}
+  alias Firefly.Discussion.Tags
   alias Firefly.Notifications.Subscriptions
+  alias Firefly.Repo
 
   defstruct terms: "",
             category: nil,

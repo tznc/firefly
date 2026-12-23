@@ -40,11 +40,11 @@ defmodule Firefly.Webhooks do
 
   require Logger
 
-  alias Firefly.{Notifications, Repo}
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Category, Thread}
   alias Firefly.Groups.RoleMembership
   alias Firefly.Moderation.StaffLog
+  alias Firefly.{Notifications, Repo}
   alias Firefly.Plugins.HTTP
   alias Firefly.Webhooks.{Delivery, DeliveryWorker, Webhook}
 

@@ -9,8 +9,8 @@ defmodule FireflyWeb.MessageLive.Show do
   on_mount({FireflyWeb.UserAuth, :require_user})
 
   alias Firefly.Messaging
-  alias Firefly.Moderation.Posting
   alias Firefly.Messaging.Message
+  alias Firefly.Moderation.Posting
   alias FireflyWeb.Editor
 
   @impl true

@@ -42,19 +42,19 @@ defmodule FireflyWeb.ThreadLive.Show do
   import FireflyWeb.BookmarkComponents
   import FireflyWeb.PollComponents, only: [poll: 1]
 
-  alias Firefly.{Analytics, Discussion}
   alias Firefly.Accounts.Ignores
-  alias Firefly.Discussion.{Bookmarks, Mentions, Polls}
-  alias Firefly.Moderation.{Flags, Posting, WatchedWords}
-  alias Firefly.Rendering.LinkPreviews
-  alias Firefly.{RateLimit, Repo}
   alias Firefly.AI
   alias Firefly.AI.{SemanticSearch, Summaries, Translations}
-  alias Firefly.Discussion.Solved
-  alias Firefly.Moderation.TopicTimers
+  alias Firefly.{Analytics, Discussion}
+  alias Firefly.Discussion.{Bookmarks, Mentions, Polls}
   alias Firefly.Discussion.{Category, Post, Thread}
+  alias Firefly.Discussion.Solved
   alias Firefly.Moderation.{Flag, ThreadTimer}
+  alias Firefly.Moderation.{Flags, Posting, WatchedWords}
+  alias Firefly.Moderation.TopicTimers
   alias Firefly.Notifications.Subscriptions
+  alias Firefly.{RateLimit, Repo}
+  alias Firefly.Rendering.LinkPreviews
 
   @impl true
   def mount(%{"category_id" => category_id, "id" => id}, session, socket) do

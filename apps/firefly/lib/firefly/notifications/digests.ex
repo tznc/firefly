@@ -28,10 +28,10 @@ defmodule Firefly.Notifications.Digests do
   import Ecto.Query
   require Logger
 
-  alias Firefly.{Discussion, Mailer, Notifications, Repo, SiteSettings}
-  alias Firefly.Notifications.Emails
   alias Firefly.Accounts.User
+  alias Firefly.{Discussion, Mailer, Notifications, Repo, SiteSettings}
   alias Firefly.Endpoint
+  alias Firefly.Notifications.Emails
 
   @frequencies [
     {"Never", "never", nil},

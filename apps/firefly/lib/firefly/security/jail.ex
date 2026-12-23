@@ -57,8 +57,8 @@ defmodule Firefly.Security.Jail do
   import Ecto.Query
   require Logger
 
-  alias Firefly.{IPRange, Repo, Security, SiteSettings}
   alias Firefly.Accounts.User
+  alias Firefly.{IPRange, Repo, Security, SiteSettings}
   alias Firefly.Moderation.StaffLog
   alias Firefly.Security.Ban
   alias Firefly.Security.Jail.Tables

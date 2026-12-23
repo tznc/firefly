@@ -74,10 +74,10 @@ defmodule Firefly.Notifications do
   import Ecto.Query, warn: false
   import Ecto.Changeset, only: [change: 2]
 
-  alias Firefly.Repo
   alias Firefly.Accounts.User
   alias Firefly.Discussion.{Policy, Thread}
   alias Firefly.Notifications.{FanOut, Notification, Subscriptions}
+  alias Firefly.Repo
 
   ## Fan-out (background jobs, see `Firefly.Notifications.FanOut`)
 

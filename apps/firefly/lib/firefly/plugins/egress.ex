@@ -18,8 +18,8 @@ defmodule Firefly.Plugins.Egress do
 
   import Ecto.Query
 
-  alias Firefly.{Repo, SiteSettings}
   alias Firefly.Plugins.EgressEntry
+  alias Firefly.{Repo, SiteSettings}
 
   # Failures after the request went out; every other error kind means it
   # was refused before anything was sent.

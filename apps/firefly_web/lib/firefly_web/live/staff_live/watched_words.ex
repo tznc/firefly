@@ -8,8 +8,8 @@ defmodule FireflyWeb.StaffLive.WatchedWords do
 
   on_mount({FireflyWeb.UserAuth, :require_user})
 
-  alias Firefly.Repo
   alias Firefly.Moderation.{WatchedWord, WatchedWords}
+  alias Firefly.Repo
 
   @labels %{
     "block" => "Block",

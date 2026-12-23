@@ -5,9 +5,9 @@ defmodule FireflyWeb.ThreadLive.Edit do
   on_mount({FireflyWeb.UserAuth, :require_user})
 
   alias Firefly.{Discussion, Repo}
+  alias Firefly.Discussion.{Tag, Thread}
   alias Firefly.Discussion.Tags
   alias Firefly.Moderation.Posting
-  alias Firefly.Discussion.{Tag, Thread}
 
   @impl true
   def mount(%{"category_id" => category_id, "id" => id}, _session, socket) do

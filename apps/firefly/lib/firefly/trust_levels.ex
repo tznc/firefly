@@ -45,8 +45,8 @@ defmodule Firefly.TrustLevels do
   import Ecto.Query
 
   alias Firefly.{Accounts, Notifications, Repo, SiteSettings}
-  alias Firefly.Moderation.StaffLog
   alias Firefly.Accounts.User
+  alias Firefly.Moderation.StaffLog
   alias Firefly.URLs
 
   @names %{0 => "new user", 1 => "basic user", 2 => "member", 3 => "regular", 4 => "leader"}

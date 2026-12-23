@@ -20,10 +20,10 @@ defmodule Firefly.Discussion.Solved do
 
   import Ecto.Query
 
-  alias Firefly.{Discussion, Notifications, Repo}
-  alias Firefly.Moderation.{Posting, StaffLog}
   alias Firefly.Accounts.User
+  alias Firefly.{Discussion, Notifications, Repo}
   alias Firefly.Discussion.{Policy, Post, Thread}
+  alias Firefly.Moderation.{Posting, StaffLog}
   alias Firefly.URLs
 
   @doc """

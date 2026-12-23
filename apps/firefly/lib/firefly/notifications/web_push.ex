@@ -24,10 +24,10 @@ defmodule Firefly.Notifications.WebPush do
   import Ecto.Query
   require Logger
 
-  alias Firefly.{Repo, SiteSettings}
   alias Firefly.Accounts.User
   alias Firefly.Notifications.Notification
   alias Firefly.Notifications.WebPush.{Encryption, Subscription, VAPID}
+  alias Firefly.{Repo, SiteSettings}
 
   @away_minutes 10
   # How long the push service keeps a push for an offline browser.

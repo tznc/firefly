@@ -56,7 +56,7 @@ defmodule FireflyWeb.Locale do
   @doc "Locales written right to left."
   def rtl_locales, do: ~w(ar he fa ur)
 
-  @doc "A locale's writing direction: `\"rtl\"` or `\"ltr\"`."
+  @doc ~S(A locale's writing direction: `"rtl"` or `"ltr"`.)
   def text_dir(locale), do: if(locale in rtl_locales(), do: "rtl", else: "ltr")
 
   @doc "The site's default locale (the `default_locale` setting, else `en`)."

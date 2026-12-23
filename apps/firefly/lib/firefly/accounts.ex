@@ -60,10 +60,10 @@ defmodule Firefly.Accounts do
 
   import Ecto.Query, warn: false
 
-  alias Firefly.{Repo, SiteSettings}
   alias Firefly.Accounts.User
   alias Firefly.Moderation.Screening
   alias Firefly.Plugins.Events
+  alias Firefly.{Repo, SiteSettings}
 
   @doc """
   Returns the list of users.

@@ -10,9 +10,9 @@ defmodule FireflyWeb.PostLive.New do
 
   alias Firefly.{Discussion, Repo}
   alias Firefly.Discussion.{Polls, Quote}
-  alias FireflyWeb.LocalTime
   alias Firefly.Discussion.Post
   alias FireflyWeb.{AIComposer, Editor, PollComponents}
+  alias FireflyWeb.LocalTime
 
   import FireflyWeb.Drafting
   import FireflyWeb.PollComponents, only: [poll_composer: 1]

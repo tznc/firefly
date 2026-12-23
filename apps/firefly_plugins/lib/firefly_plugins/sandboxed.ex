@@ -22,8 +22,8 @@ defmodule FireflyPlugins.Sandboxed do
 
   alias Firefly.Plugin
   alias Firefly.Plugin.{Host, Manifest, Runner}
-  alias FireflyPlugins.{Bundle, Runtime}
   alias Firefly.Plugins.InstalledPlugin
+  alias FireflyPlugins.{Bundle, Runtime}
 
   @impl true
   # The zip and its checksum are the plugin's package's (see Firefly.Packages).

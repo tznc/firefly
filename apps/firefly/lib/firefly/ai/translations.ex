@@ -9,8 +9,8 @@ defmodule Firefly.AI.Translations do
 
   import Ecto.Query
 
-  alias Firefly.{AI, Chat, Discussion, Repo}
   alias Firefly.Accounts.User
+  alias Firefly.{AI, Chat, Discussion, Repo}
   alias Firefly.AI.{Prompts, Translation}
   alias Firefly.Chat.Message
   alias Firefly.Discussion.Post

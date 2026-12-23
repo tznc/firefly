@@ -24,8 +24,8 @@ defmodule Firefly.Accounts.UserSessions do
 
   import Ecto.Query
 
-  alias Firefly.{Endpoint, Notifications, Repo, Security, SiteSettings}
   alias Firefly.Accounts.{User, UserSession}
+  alias Firefly.{Endpoint, Notifications, Repo, Security, SiteSettings}
 
   # How stale last_seen_at may get before a request refreshes it.
   @touch_seconds 300

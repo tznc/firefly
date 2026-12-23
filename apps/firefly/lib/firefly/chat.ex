@@ -120,8 +120,8 @@ defmodule Firefly.Chat do
   alias Firefly.Moderation.{Posting, Review, StaffLog, WatchedWords}
   alias Firefly.Notifications.Notification
   alias Firefly.Plugins.Events
-  alias Firefly.Uploads.Upload
   alias Firefly.Rendering.Emoji
+  alias Firefly.Uploads.Upload
 
   @page 50
 

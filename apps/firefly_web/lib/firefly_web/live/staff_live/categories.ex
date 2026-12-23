@@ -79,7 +79,8 @@ defmodule FireflyWeb.StaffLive.Categories do
 
   # A drop: `id` goes to `index` under `parent_id` (nil for top level).
   defp category_event("place", %{"id" => id, "parent_id" => parent_id, "index" => index}, socket)
-       when is_integer(id) and (is_integer(parent_id) or is_nil(parent_id)) and is_integer(index) do
+       when is_integer(id) and is_integer(index) and
+              (is_integer(parent_id) or is_nil(parent_id)) do
     with %Discussion.Category{} = category <- Discussion.get_category(id),
          {:ok, _} <-
            Discussion.place_category(category, parent_id, index, socket.assigns.current_user) do

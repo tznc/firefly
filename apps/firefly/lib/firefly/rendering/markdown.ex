@@ -55,10 +55,10 @@ defmodule Firefly.Rendering.Markdown do
   whose output is sanitized again.
   """
 
-  alias Firefly.SiteSettings
   alias Firefly.Discussion.Mentions
   alias Firefly.Moderation.WatchedWords
   alias Firefly.Rendering.{BBCode, Emoji}
+  alias Firefly.SiteSettings
 
   @sanitize MDEx.Document.default_sanitize_options()
             |> Keyword.merge(

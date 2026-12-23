@@ -18,8 +18,8 @@ defmodule Firefly.AI.Summaries do
 
   import Ecto.Query
 
-  alias Firefly.{AI, Chat, Discussion, Repo, SiteSettings}
   alias Firefly.Accounts.User
+  alias Firefly.{AI, Chat, Discussion, Repo, SiteSettings}
   alias Firefly.AI.{Prompts, Summary}
   alias Firefly.Chat.{Channel, Message}
   alias Firefly.Discussion.{Post, Thread}

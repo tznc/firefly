@@ -4,9 +4,9 @@ defmodule Firefly.Chat.Notifier do
 
   import Ecto.Query
 
-  alias Firefly.{Notifications, Repo, URLs}
   alias Firefly.Accounts.{Ignores, User}
   alias Firefly.Chat.{Channel, Membership, Message}
+  alias Firefly.{Notifications, Repo, URLs}
   alias Firefly.Notifications.Notification
 
   # Someone not seen for this long is away: mentions and direct messages

@@ -81,7 +81,7 @@ defmodule Firefly.Mailer do
     Map.get(@adapters, adapter) || inspect(adapter)
   end
 
-  @doc "The configured adapter's name for people: `\"SMTP\"`, `\"Amazon SES\"`..."
+  @doc ~S(The configured adapter's name for people: `"SMTP"`, `"Amazon SES"`...)
   @spec adapter_label() :: String.t()
   def adapter_label do
     case adapter() do

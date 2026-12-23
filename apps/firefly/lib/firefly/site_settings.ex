@@ -32,8 +32,8 @@ defmodule Firefly.SiteSettings do
 
   import Ecto.Query
 
-  alias Firefly.{RateLimit, Repo}
   alias Firefly.Moderation.StaffLog
+  alias Firefly.{RateLimit, Repo}
   alias Firefly.SiteSettings.SiteSetting
 
   @pubsub Firefly.PubSub

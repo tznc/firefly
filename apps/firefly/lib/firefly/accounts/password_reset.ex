@@ -8,9 +8,9 @@ defmodule Firefly.Accounts.PasswordReset do
   require Logger
 
   alias Firefly.{Accounts, Mailer, RateLimit}
-  alias Firefly.Notifications.Emails
   alias Firefly.Accounts.User
   alias Firefly.Endpoint
+  alias Firefly.Notifications.Emails
 
   @salt "password reset"
 

@@ -9,8 +9,8 @@ defmodule FireflyWeb.PasskeyController do
   """
   use FireflyWeb, :controller
 
-  alias Firefly.RateLimit
   alias Firefly.Accounts.{Passkeys, WebAuthn}
+  alias Firefly.RateLimit
   alias FireflyWeb.Login
 
   def challenge(conn, _params) do

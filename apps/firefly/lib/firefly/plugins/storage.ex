@@ -19,8 +19,8 @@ defmodule Firefly.Plugins.Storage do
 
   import Ecto.Query
 
-  alias Firefly.Repo
   alias Firefly.Plugins.StoredValue
+  alias Firefly.Repo
 
   @typedoc "A plugin id (global) or `{plugin_id, user_id}` (one member's)."
   @type scope :: String.t() | {String.t(), pos_integer()}

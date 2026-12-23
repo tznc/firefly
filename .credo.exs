@@ -33,7 +33,7 @@
       #
       # If you want to enforce a style guide and need a more traditional linting
       # experience, you can change `strict` to `true` below:
-      strict: false,
+      strict: true,
       #
       # If you want to use uncolored output by default, you can change `color`
       # to `false` below:
@@ -55,9 +55,8 @@
         {Credo.Check.Consistency.SpaceInParentheses},
         {Credo.Check.Consistency.TabsOrSpaces},
 
-        # For some checks, like AliasUsage, you can only customize the priority
-        # Priority values are: `low, normal, high, higher`
-        {Credo.Check.Design.AliasUsage, priority: :low},
+        # Full module names read fine where they're used once.
+        {Credo.Check.Design.AliasUsage, false},
 
         # For others you can set parameters
 
@@ -73,7 +72,7 @@
         {Credo.Check.Design.TagFIXME, exit_status: 0},
         {Credo.Check.Readability.FunctionNames},
         {Credo.Check.Readability.LargeNumbers},
-        {Credo.Check.Readability.MaxLineLength, priority: :low, max_length: 80},
+        {Credo.Check.Readability.MaxLineLength, priority: :low, max_length: 98},
         {Credo.Check.Readability.ModuleAttributeNames},
         # Like credo's default, modules built by `use FireflyWeb, :...` (the
         # umbrella's web module, which no longer ends in `.Web`) need no docs.

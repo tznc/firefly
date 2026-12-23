@@ -17,9 +17,9 @@ defmodule Firefly.Accounts.WebAuthn do
   cloned, and the login is refused.
   """
 
+  alias Firefly.Accounts.TwoFactor.Credential
   alias Firefly.Accounts.User
   alias Firefly.Repo
-  alias Firefly.Accounts.TwoFactor.Credential
 
   @timeout 300
 

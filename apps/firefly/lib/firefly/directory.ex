@@ -19,9 +19,9 @@ defmodule Firefly.Directory do
 
   import Ecto.Query
 
-  alias Firefly.Repo
   alias Firefly.Accounts.User
   alias Firefly.Directory.DirectoryItem
+  alias Firefly.Repo
 
   @periods %{"all" => nil, "year" => 365, "month" => 30, "week" => 7, "day" => 1}
 

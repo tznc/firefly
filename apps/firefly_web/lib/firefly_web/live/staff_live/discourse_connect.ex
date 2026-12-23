@@ -10,8 +10,8 @@ defmodule FireflyWeb.StaffLive.DiscourseConnect do
 
   on_mount({FireflyWeb.UserAuth, :require_user})
 
-  alias Firefly.SiteSettings
   alias Firefly.Accounts.Auth.DiscourseConnectProvider, as: Provider
+  alias Firefly.SiteSettings
 
   @impl true
   def mount(_params, _session, socket) do

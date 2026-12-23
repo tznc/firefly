@@ -11,9 +11,9 @@ defmodule FireflyWeb.ThreadLive.New do
 
   alias Firefly.Discussion
   alias Firefly.Discussion.{Polls, Tags}
-  alias FireflyWeb.LocalTime
   alias Firefly.Discussion.{Tag, Thread}
   alias FireflyWeb.{AIComposer, Editor, PollComponents}
+  alias FireflyWeb.LocalTime
 
   import FireflyWeb.Drafting
   import FireflyWeb.PollComponents, only: [poll_composer: 1]

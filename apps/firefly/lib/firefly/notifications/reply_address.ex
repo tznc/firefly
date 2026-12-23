@@ -30,7 +30,8 @@ defmodule Firefly.Notifications.ReplyAddress do
     with [_, thread_id, user_id, sig] <- Regex.run(pattern, to),
          {thread_id, ""} <- Integer.parse(thread_id),
          {user_id, ""} <- Integer.parse(user_id),
-         true <- Plug.Crypto.secure_compare(String.downcase(sig), signature(thread_id, user_id)) do
+         expected = signature(thread_id, user_id),
+         true <- Plug.Crypto.secure_compare(String.downcase(sig), expected) do
       {:ok, thread_id, user_id}
     else
       _ -> :error

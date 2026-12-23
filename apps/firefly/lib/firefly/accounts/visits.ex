@@ -12,8 +12,8 @@ defmodule Firefly.Accounts.Visits do
 
   import Ecto.Query
 
-  alias Firefly.Repo
   alias Firefly.Accounts.User
+  alias Firefly.Repo
 
   @fresh_seconds 60
 

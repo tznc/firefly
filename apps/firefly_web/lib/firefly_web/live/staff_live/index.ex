@@ -10,8 +10,8 @@ defmodule FireflyWeb.StaffLive.Index do
 
   on_mount({FireflyWeb.UserAuth, :require_user})
 
-  alias Firefly.{Moderation, SiteSettings}
   alias Firefly.Accounts.UserAdmin
+  alias Firefly.{Moderation, SiteSettings}
   alias Firefly.Notifications.EmailLog
   alias FireflyWeb.StaffNav
 

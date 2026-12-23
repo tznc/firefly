@@ -20,8 +20,8 @@ defmodule Firefly.Accounts.Passwords do
 
   require Logger
 
-  alias Firefly.SiteSettings
   alias Firefly.Rendering.LinkPreviews.Fetcher
+  alias Firefly.SiteSettings
 
   @labels %{0 => "very weak", 1 => "weak", 2 => "fair", 3 => "good", 4 => "strong"}
 
