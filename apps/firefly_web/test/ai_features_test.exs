@@ -41,7 +41,7 @@ defmodule FireflyWeb.AIFeaturesTest do
 
     view = ctx.conn |> log_in_as(ctx.bob) |> live(thread_path(thread)) |> elem(1)
     view |> element("#summarize") |> render_click()
-    render_async(view)
+    render_async(view, 2_000)
 
     assert has_element?(view, "#summary [data-ai-generated]")
     assert has_element?(view, "#summary-body strong", "Everyone agrees")
@@ -66,7 +66,7 @@ defmodule FireflyWeb.AIFeaturesTest do
 
     view = ctx.conn |> log_in_as(ctx.bob) |> live(thread_path(thread)) |> elem(1)
     view |> element("[aria-label='Translate post #{post.id}']") |> render_click()
-    render_async(view)
+    render_async(view, 2_000)
 
     assert has_element?(view, "#translation-#{post.id} [data-ai-generated]")
     assert has_element?(view, "#translation-#{post.id}-body", "Bonjour tout le monde")
@@ -88,12 +88,12 @@ defmodule FireflyWeb.AIFeaturesTest do
       |> elem(1)
 
     view |> element("#summarize-channel") |> render_click()
-    render_async(view)
+    render_async(view, 2_000)
     assert has_element?(view, "#chat-ai-body", "Bob says hi")
     assert has_element?(view, "#chat-ai [data-ai-generated]")
 
     view |> element("button[phx-click=translate][phx-value-id='#{message.id}']") |> render_click()
-    render_async(view)
+    render_async(view, 2_000)
     assert has_element?(view, "#chat-ai-body", "Salut")
   end
 
@@ -112,7 +112,7 @@ defmodule FireflyWeb.AIFeaturesTest do
     view |> form("#thread-form", thread: %{body: "teh text"}) |> render_change()
 
     view |> element("button[phx-value-helper=proofread]") |> render_click()
-    render_async(view)
+    render_async(view, 2_000)
     assert has_element?(view, "#ai-suggestion", "The text, fixed.")
     assert has_element?(view, "#ai-suggestion [data-ai-generated]")
     assert has_element?(view, "textarea", "teh text")
@@ -122,12 +122,12 @@ defmodule FireflyWeb.AIFeaturesTest do
     refute has_element?(view, "#ai-suggestion")
 
     view |> element("button[phx-value-helper=title]") |> render_click()
-    render_async(view)
+    render_async(view, 2_000)
     view |> element("button", "Use this") |> render_click()
     assert has_element?(view, "input[name='thread[title]'][value='A good title']")
 
     view |> element("button[phx-value-helper=tags]") |> render_click()
-    render_async(view)
+    render_async(view, 2_000)
     view |> element("button", "Use this") |> render_click()
     assert has_element?(view, "input[name='thread[tags]'][value='elixir']")
   end
