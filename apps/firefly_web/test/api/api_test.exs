@@ -529,6 +529,15 @@ defmodule FireflyWeb.Api.ApiTest do
              |> json_response(201)
              |> get_in(["data", "html"]) =~ "<strong>neat</strong>"
     end
+
+    test "previews are held to the length of a post", %{conn: conn} do
+      long = String.duplicate("a", Firefly.Discussion.Post.max_body_length() + 1)
+
+      assert %{"errors" => %{"body" => [_]}} =
+               conn |> post(~p"/api/v1/preview", %{body: long}) |> json_response(422)
+
+      assert conn |> post(~p"/api/v1/preview", %{body: ["x"]}) |> json_response(422)
+    end
   end
 
   describe "tags" do
