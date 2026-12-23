@@ -342,6 +342,16 @@ defmodule FireflyWeb.TwoFactorTest do
       assert redirected_to(get(log_in_as(build_conn(), admin), "/staff/reports/signups/export")) ==
                "/settings/security"
 
+      moderator = user_fixture()
+
+      {:ok, _} =
+        Firefly.Groups.add_role(moderator, Firefly.Groups.staff_group("moderator"))
+
+      build_conn()
+      |> log_in_as(moderator)
+      |> visit(~p"/")
+      |> assert_path(~p"/settings/security")
+
       # Members aren't asked.
       build_conn() |> log_in_as(user_fixture()) |> visit(~p"/") |> assert_path(~p"/")
 
