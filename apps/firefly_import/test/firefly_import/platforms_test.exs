@@ -9,6 +9,7 @@ defmodule FireflyImport.PlatformsTest do
   alias Firefly.Chat
   alias Firefly.Discussion.{Category, Post, PostLike, Thread}
   alias Firefly.Messaging.Conversation
+  alias Firefly.Plugins.HTTP
   alias Firefly.Uploads.Upload
   alias FireflyImport.Sources.Slack
 
@@ -44,7 +45,11 @@ defmodule FireflyImport.PlatformsTest do
 
       {:ok, _} = :zip.create(String.to_charlist(zip), files, cwd: String.to_charlist(dir))
 
+      previous = Application.get_env(:firefly, HTTP, [])
+      Application.put_env(:firefly, HTTP, allow_private: [{127, 0, 0, 1}])
+
       on_exit(fn ->
+        Application.put_env(:firefly, HTTP, previous)
         File.rm_rf!(dir)
         File.rm(zip)
       end)

@@ -36,6 +36,7 @@ defmodule FireflyImport.Source do
 
   A file (an upload, an avatar) is `%{filename:, path: ...}`, `%{filename:,
   data: ...}` or `%{filename:, url: ...}` (downloaded, with any `headers`).
+  A path the source's data names goes through `file_path/3`.
   """
 
   @typedoc "The source's open state (a connection, a parsed export...)."
@@ -64,6 +65,21 @@ defmodule FireflyImport.Source do
 
   @doc "Every kind of record, in the order they're imported."
   def kinds, do: @kinds
+
+  @doc """
+  The file `path` (as the source's data names it, relative to `dir`), or nil
+  if it's outside `root`: an export is someone else's, and mustn't name the
+  server's own files.
+  """
+  def file_path(root, path, dir \\ nil) do
+    root = Path.expand(root)
+    relative = path |> Path.expand(dir || root) |> Path.relative_to(root)
+
+    case Path.safe_relative(relative, root) do
+      {:ok, inside} -> Path.join(root, inside)
+      :error -> nil
+    end
+  end
 
   @doc "The source's name (`discourse`), which its imported ids are kept under."
   @callback name() :: String.t()

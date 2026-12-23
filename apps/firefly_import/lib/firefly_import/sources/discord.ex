@@ -22,7 +22,7 @@ defmodule FireflyImport.Sources.Discord do
 
   @behaviour FireflyImport.Source
 
-  alias FireflyImport.ChatExport
+  alias FireflyImport.{ChatExport, Source}
   alias FireflyImport.Sources.Slack
 
   # Message types that are content (not joins, pins, boosts, nor a thread's
@@ -49,7 +49,7 @@ defmodule FireflyImport.Sources.Discord do
   def open(opts) do
     with {:ok, as} <- Slack.as(opts[:as]),
          {:ok, files} <- files(opts[:path]) do
-      {:ok, %{as: as, export: read(files, opts[:download] == true)}}
+      {:ok, %{as: as, export: read(files, root(opts[:path]), opts[:download] == true)}}
     end
   rescue
     error -> {:error, "can't read the export: #{Exception.message(error)}"}
@@ -71,10 +71,13 @@ defmodule FireflyImport.Sources.Discord do
     end
   end
 
+  defp root(path), do: if(File.dir?(path), do: path, else: Path.dirname(path))
+
   # Sobelow: the export files the operator named on the command line.
   # sobelow_skip ["Traversal.FileModule"]
-  defp read(files, download?) do
-    exports = Enum.map(files, &{Path.dirname(&1), &1 |> File.read!() |> Jason.decode!()})
+  defp read(files, root, download?) do
+    exports =
+      Enum.map(files, &{{root, Path.dirname(&1)}, &1 |> File.read!() |> Jason.decode!()})
 
     {threads, channels} =
       Enum.split_with(exports, fn {_dir, e} -> e["channel"]["type"] in @thread_types end)
@@ -164,8 +167,8 @@ defmodule FireflyImport.Sources.Discord do
   defp file(%{"url" => "http" <> _ = url}, _dir, true), do: %{url: url}
   defp file(%{"url" => "http" <> _}, _dir, false), do: nil
 
-  defp file(%{"url" => path}, dir, _download?) when is_binary(path),
-    do: %{path: Path.expand(URI.decode(path), dir)}
+  defp file(%{"url" => path}, {root, dir}, _download?) when is_binary(path),
+    do: %{path: Source.file_path(root, URI.decode(path), dir)}
 
   defp file(_attachment, _dir, _download?), do: nil
 

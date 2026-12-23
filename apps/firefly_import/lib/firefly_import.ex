@@ -11,7 +11,7 @@ defmodule FireflyImport do
 
   use Boundary,
     top_level?: true,
-    deps: [Firefly, Firefly.Import, Firefly.Rendering],
+    deps: [Firefly, Firefly.Import, Firefly.Plugins, Firefly.Rendering],
     exports: [Source, Pipeline, Markdown, SQL, MySQL, ChatExport, CLI]
 
   @sources %{
