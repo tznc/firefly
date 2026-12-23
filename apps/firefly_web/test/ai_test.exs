@@ -51,6 +51,18 @@ defmodule FireflyWeb.AITest do
     |> refute_has("#ai-providers li")
   end
 
+  test "private addresses aren't offered when the server doesn't allow them", ctx do
+    config = Application.get_env(:firefly, AI)
+    Application.put_env(:firefly, AI, Keyword.put(config, :allow_private, false))
+    on_exit(fn -> Application.put_env(:firefly, AI, config) end)
+
+    ctx.conn
+    |> log_in_as(ctx.admin)
+    |> visit(~p"/staff/ai")
+    |> assert_has("#provider-form")
+    |> refute_has("#provider-form label", text: "Allow private addresses")
+  end
+
   test "admins switch AI and features on", %{conn: conn, admin: admin} do
     provider = FakeProvider.provider_fixture("http://127.0.0.1:1", %{"name" => "Main"})
 

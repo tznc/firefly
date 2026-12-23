@@ -220,6 +220,7 @@ defmodule FireflyWeb.StaffLive.AI do
           <.input field={@form[:max_tokens]} type="number" label="Most tokens per answer" />
           <.input field={@form[:timeout_seconds]} type="number" label="Timeout (seconds)" />
           <.input
+            :if={AI.private_providers?()}
             field={@form[:allow_private]}
             type="checkbox"
             label="Allow private addresses (a model served on this machine or network)"

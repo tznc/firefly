@@ -117,6 +117,14 @@ defmodule Firefly.AI do
   @doc "Whether AI is on for the site (the `ai_enabled` setting)."
   def enabled?, do: SiteSettings.get("ai_enabled")
 
+  @doc """
+  Whether providers may be on private addresses (this machine or its
+  network): yes, unless the server's operator said no
+  (`FIREFLY_AI_ALLOW_PRIVATE=false`), as when the site's admins aren't theirs.
+  """
+  def private_providers?,
+    do: Keyword.get(Application.get_env(:firefly, __MODULE__, []), :allow_private, true)
+
   ## Providers
 
   @doc "Every provider, by name."
