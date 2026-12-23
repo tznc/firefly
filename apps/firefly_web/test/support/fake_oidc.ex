@@ -21,6 +21,9 @@ defmodule FireflyWeb.FakeOIDC do
     issuer = "http://localhost:#{port}"
     key = new_key("key-1")
 
+    # An earlier test's provider may have had this port, and its keys are cached.
+    :persistent_term.erase({Firefly.Accounts.Auth.OIDC, {:jwks, issuer <> "/jwks"}})
+
     Agent.update(agent, fn _ ->
       %{issuer: issuer, keys: [key], signing_key: key, codes: %{}, algs: ["RS256", "ES256"]}
     end)
