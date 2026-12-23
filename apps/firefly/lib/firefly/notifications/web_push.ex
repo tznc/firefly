@@ -19,6 +19,9 @@ defmodule Firefly.Notifications.WebPush do
   and hidden. They're sent from a background job, never holding up
   whatever created the notification. A push service answering 404 or 410 means the browser
   dropped the subscription: it's deleted.
+
+  The endpoint is whatever the member's browser said, so pushes go to public
+  addresses only, resolved here and pinned (see `Firefly.Plugins.HTTP`).
   """
 
   import Ecto.Query
@@ -28,11 +31,18 @@ defmodule Firefly.Notifications.WebPush do
   alias Firefly.Accounts.User
   alias Firefly.Notifications.Notification
   alias Firefly.Notifications.WebPush.{Encryption, Subscription, VAPID}
+  alias Firefly.Plugins.HTTP
 
   @away_minutes 10
   # How long the push service keeps a push for an offline browser.
   @ttl 24 * 3600
-  @http_options [connect_timeout: 5_000, recv_timeout: 10_000, pool: false, with_body: true]
+  @http_options [
+    connect_timeout: 5_000,
+    recv_timeout: 10_000,
+    follow_redirect: false,
+    pool: false,
+    with_body: true
+  ]
 
   defp config, do: Application.get_env(:firefly, __MODULE__, [])
 
@@ -152,9 +162,18 @@ defmodule Firefly.Notifications.WebPush do
       {"urgency", "normal"}
     ]
 
-    case :hackney.request(:post, subscription.endpoint, headers, body, @http_options) do
+    case post(URI.parse(subscription.endpoint), headers, body) do
       {:ok, status, _headers, _body} -> delivered(subscription, status)
       {:error, reason} -> Logger.warning("Web push failed: #{inspect(reason)}")
+    end
+  end
+
+  defp post(uri, headers, body) do
+    with {:ok, ip} <- HTTP.resolve(uri.host) do
+      host = if uri.port == 443, do: uri.host, else: "#{uri.host}:#{uri.port}"
+      ssl = [server_name_indication: String.to_charlist(uri.host)]
+      options = [{:ssl_options, ssl} | @http_options]
+      :hackney.request(:post, HTTP.target(uri, ip), [{"host", host} | headers], body, options)
     end
   end
 
