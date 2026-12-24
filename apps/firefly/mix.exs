@@ -68,7 +68,7 @@ defmodule Firefly.MixProject do
       {:ueberauth_google, "~> 0.12"},
       {:ueberauth_discord, "~> 0.7"},
       {:ueberauth_facebook, "~> 0.10"},
-      {:ueberauth_apple, "~> 0.8.0"},
+      {:ueberauth_apple, "~> 0.9.0"},
       {:ueberauth_identity, "~> 0.4"},
       # Two-factor authentication: TOTP codes, their QR codes, and WebAuthn
       # security keys and passkeys.
