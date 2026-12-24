@@ -85,7 +85,7 @@ defmodule Firefly.MixProject do
       # The Mailgun adapter's form bodies.
       {:multipart, "~> 0.6.1"},
       {:ecto_autoslug_field, "~> 3.1"},
-      {:bcrypt_elixir, "~> 3.3"},
+      {:bcrypt_elixir, "~> 4.0"},
       # Password strength (see Firefly.Accounts.Passwords).
       {:zxcvbn, "~> 0.3.0"},
       # The proof-of-work bot challenge (see Firefly.Security.Challenge).
